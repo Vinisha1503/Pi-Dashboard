@@ -131,20 +131,3 @@ or serve the frontend using your preferred local web server.
 * Error handling
 * Asynchronous programming
 * System monitoring using Node.js
-
-## Future Improvements
-
-* Persistent Spotify authentication
-* Weather API integration
-* Docker deployment
-* User authentication
-* Database integration
-* Custom dashboard widgets
-* Notification system
-* Dark/light theme switching
-
-## Notes
-
-This project was developed as a personal software engineering portfolio project to demonstrate full-stack web development, third-party API integration, and Raspberry Pi system monitoring.
-
-Sensitive credentials, API tokens and private configuration files are excluded from this repository using Git ignore rules. Environment variables required to run the project are documented in `.env.example`.
