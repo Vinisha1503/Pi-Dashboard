@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Raspberry Pi | PiHub</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/pihub-settings.js" defer></script>
+    <script src="js/raspberry-pi-page.js" defer></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="PiHub home">
+            <span class="brand__logo">Pi</span>
+        </a>
+
+        <nav class="navigation">
+            <a class="navigation__link" href="index.html">
+                <span class="navigation__icon">
+                    <i class="fa-solid fa-table-columns"></i>
+                </span>
+
+                <span>Dashboard</span>
+            </a>
+
+            <a class="navigation__link" href="calendar.html">
+                <span class="navigation__icon">
+                    <i class="fa-regular fa-calendar"></i>
+                </span>
+
+                <span>Calendar</span>
+            </a>
+
+            <a class="navigation__link" href="github.html">
+                <span class="navigation__icon">
+                    <i class="fa-brands fa-github"></i>
+                </span>
+
+                <span>GitHub</span>
+            </a>
+
+            <a
+                class="navigation__link navigation__link--active"
+                href="raspberry-pi.html"
+            >
+                <span class="navigation__icon">
+                    <i class="fa-brands fa-raspberry-pi"></i>
+                </span>
+
+                <span>Raspberry Pi</span>
+            </a>
+
+            <a class="navigation__link" href="settings.html">
+                <span class="navigation__icon">
+                    <i class="fa-solid fa-gear"></i>
+                </span>
+
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <button
+            class="profile-button"
+            type="button"
+            aria-label="Open profile"
+        >
+            V
+        </button>
+    </header>
+
+    <main class="page raspberry-page">
+        <section class="raspberry-page__header">
+            <div>
+                <p class="eyebrow">System monitor</p>
+
+                <h1>Raspberry Pi</h1>
+
+                <p class="muted">
+                    Performance, storage and device information.
+                </p>
+            </div>
+
+            <div class="raspberry-status">
+                <span class="status-dot"></span>
+                <span id="pi-status-text">Connecting...</span>
+            </div>
+        </section>
+
+        <section class="raspberry-page__grid">
+            <article class="card raspberry-overview-card">
+                <header class="card-header">
+                    <div class="card-header__title">
+                        <span class="card-header__icon">
+                            <i class="fa-brands fa-raspberry-pi"></i>
+                        </span>
+
+                        <h2>Device Overview</h2>
+                    </div>
+
+                    <button
+                        id="pi-refresh-button"
+                        class="icon-button"
+                        type="button"
+                        aria-label="Refresh Raspberry Pi data"
+                    >
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </header>
+
+                <div class="raspberry-device">
+                    <div class="raspberry-device__icon">
+                        <i class="fa-brands fa-raspberry-pi"></i>
+                    </div>
+
+                    <div>
+                        <h3 id="pi-device-name">PiHub</h3>
+
+                        <p id="pi-model">
+                            Raspberry Pi 3 Model B
+                        </p>
+                    </div>
+                </div>
+
+                <dl class="raspberry-device-details">
+                    <div>
+                        <dt>IP address</dt>
+                        <dd id="pi-ip-address">192.168.1.42</dd>
+                    </div>
+
+                    <div>
+                        <dt>Operating system</dt>
+                        <dd id="pi-operating-system">
+                            Raspberry Pi OS
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt>Architecture</dt>
+                        <dd id="pi-architecture">ARM64</dd>
+                    </div>
+
+                    <div>
+                        <dt>Uptime</dt>
+                        <dd id="pi-uptime">7d 14h 23m</dd>
+                    </div>
+                </dl>
+            </article>
+
+            <article class="card raspberry-metrics-card">
+                <header class="card-header">
+                    <div class="card-header__title">
+                        <span class="card-header__icon">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </span>
+
+                        <h2>Performance</h2>
+                    </div>
+
+                    <span id="pi-health-status" class="health-status">
+                        <span class="status-dot"></span>
+                        Connecting
+                    </span>
+                </header>
+
+                <div class="raspberry-metric-grid">
+                    <article class="raspberry-metric">
+                        <div class="raspberry-metric__header">
+                            <span>CPU usage</span>
+                            <strong id="pi-cpu-value">42%</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                id="pi-cpu-progress"
+                                class="progress__value progress__value--orange"
+                                style="width: 42%"
+                            ></div>
+                        </div>
+                    </article>
+
+                    <article class="raspberry-metric">
+                        <div class="raspberry-metric__header">
+                            <span>RAM usage</span>
+                            <strong id="pi-ram-value">68%</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                id="pi-ram-progress"
+                                class="progress__value progress__value--blue"
+                                style="width: 68%"
+                            ></div>
+                        </div>
+                    </article>
+
+                    <article class="raspberry-metric">
+                        <div class="raspberry-metric__header">
+                            <span>Storage</span>
+                            <strong id="pi-storage-value">54%</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                id="pi-storage-progress"
+                                class="progress__value progress__value--green"
+                                style="width: 54%"
+                            ></div>
+                        </div>
+                    </article>
+                </div>
+            </article>
+
+            <article class="card raspberry-temperature-card">
+                <header class="card-header">
+                    <div class="card-header__title">
+                        <span class="card-header__icon">
+                            <i class="fa-solid fa-temperature-half"></i>
+                        </span>
+
+                        <h2>Temperature</h2>
+                    </div>
+                </header>
+
+                <div class="raspberry-temperature">
+                    <strong id="pi-temperature">42°C</strong>
+                    <span>CPU temperature</span>
+                </div>
+
+                <p
+                    id="pi-temperature-message"
+                    class="raspberry-temperature__message"
+                >
+                    Temperature is within the normal range.
+                </p>
+            </article>
+
+            <article class="card raspberry-storage-card">
+                <header class="card-header">
+                    <div class="card-header__title">
+                        <span class="card-header__icon">
+                            <i class="fa-solid fa-hard-drive"></i>
+                        </span>
+
+                        <h2>Storage</h2>
+                    </div>
+                </header>
+
+                <div class="raspberry-storage-summary">
+                    <div>
+                        <strong id="pi-storage-used">17.3 GB</strong>
+                        <span>Used</span>
+                    </div>
+
+                    <div>
+                        <strong id="pi-storage-free">14.7 GB</strong>
+                        <span>Free</span>
+                    </div>
+
+                    <div>
+                        <strong id="pi-storage-total">32 GB</strong>
+                        <span>Total</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card raspberry-activity-card">
+                <header class="card-header">
+                    <div class="card-header__title">
+                        <span class="card-header__icon">
+                            <i class="fa-solid fa-server"></i>
+                        </span>
+            
+                        <h2>System Information</h2>
+                    </div>
+                </header>
+            
+                <dl class="raspberry-device-details">
+                    <div>
+                        <dt>CPU cores</dt>
+                        <dd id="pi-cpu-cores">--</dd>
+                    </div>
+            
+                    <div>
+                        <dt>Node.js</dt>
+                        <dd id="pi-node-version">--</dd>
+                    </div>
+            
+                    <div>
+                        <dt>Platform</dt>
+                        <dd id="pi-platform">--</dd>
+                    </div>
+            
+                    <div>
+                        <dt>Last updated</dt>
+                        <dd id="pi-last-updated">--</dd>
+                    </div>
+                </dl>
+            </article>
+
+            <!-- Add the performance graph here -->
+            <article class="card raspberry-history-card">
+                <header class="card-header">
+                    <div class="card-header__title">
+                        <span class="card-header__icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </span>
+
+                        <h2>Performance History</h2>
+                    </div>
+
+                    <span class="performance-live-status">
+                        <span class="status-dot"></span>
+                        Live
+                    </span>
+                </header>
+
+                <div class="performance-chart">
+                    <canvas
+                        id="pi-performance-chart"
+                        aria-label="CPU, RAM and temperature performance history"
+                    ></canvas>
+                </div>
+
+                <div class="performance-chart__legend">
+                    <span>
+                        <i
+                            class="performance-chart__dot
+                                   performance-chart__dot--cpu"
+                        ></i>
+
+                        CPU
+                        <strong id="pi-chart-cpu">--%</strong>
+                    </span>
+
+                    <span>
+                        <i
+                            class="performance-chart__dot
+                                   performance-chart__dot--ram"
+                        ></i>
+
+                        RAM
+                        <strong id="pi-chart-ram">--%</strong>
+                    </span>
+
+                    <span>
+                        <i
+                            class="performance-chart__dot
+                                   performance-chart__dot--temperature"
+                        ></i>
+
+                        Temperature
+                        <strong id="pi-chart-temperature">--°C</strong>
+                    </span>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

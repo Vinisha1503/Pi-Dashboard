@@ -1,0 +1,4068 @@
+.card {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--colour-border);
+    border-radius: 16px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.016),
+            rgba(255, 255, 255, 0)
+        ),
+        var(--colour-surface);
+    box-shadow: var(--shadow-card);
+}
+
+/* Shared card sizing */
+
+.hero-card,
+.weather-card,
+.system-card,
+.github-card,
+.calendar-card {
+    min-width: 0;
+    min-height: 0;
+    padding: var(--card-padding);
+}
+
+/* Hero card */
+
+.hero-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.hero-card__main {
+    flex: 1;
+    min-width: 0;
+}
+
+.hero-card__sidebar {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.status-label,
+.eyebrow,
+.section-label {
+    color: var(--colour-text-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.status-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--colour-green);
+    box-shadow: 0 0 10px rgba(30, 215, 128, 0.35);
+}
+
+.hero-card__title {
+    margin-top: 14px;
+    font-size: 26px;
+    line-height: 1.15;
+}
+
+.hero-card__date {
+    margin-top: 5px;
+    color: var(--colour-text-muted);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.clock {
+    display: flex;
+    align-items: baseline;
+    margin-top: 26px;
+    font-family: var(--font-mono);
+    font-size: 64px;
+    font-weight: 500;
+    letter-spacing: -0.08em;
+    line-height: 1;
+}
+
+.clock__seconds {
+    margin-left: 10px;
+    color: #57585d;
+    font-size: 27px;
+    letter-spacing: -0.04em;
+}
+
+.status-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+    padding: 0 13px;
+    border: 1px solid #2c2e32;
+    border-radius: var(--radius-pill);
+    background: #1a1b1e;
+    color: #98999f;
+    font-size: 12px;
+}
+
+.quick-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(52px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px solid #2a2c30;
+    border-radius: 16px;
+    background: #18191c;
+}
+
+.quick-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.quick-stat__value {
+    font-family: var(--font-mono);
+    font-size: 14px;
+}
+
+.quick-stat span {
+    color: #686970;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.quick-stat__value--red {
+    color: var(--colour-red);
+}
+
+.quick-stat__value--blue {
+    color: var(--colour-blue);
+}
+
+.quick-stat__value--orange {
+    color: var(--colour-orange);
+}
+
+.quick-stat__value--green {
+    color: var(--colour-green);
+}
+
+/* Weather card */
+
+.weather-card {
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(62, 135, 255, 0.08),
+            transparent 60%
+        ),
+        var(--colour-surface);
+}
+
+.weather-card__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.weather-card__temperature {
+    margin-top: 4px;
+    font-size: 54px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.weather-card__condition {
+    margin-top: 8px;
+    color: #8a8b91;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.weather-card__icon {
+    color: #63b7e6;
+    font-size: 52px;
+}
+
+.weather-card__details {
+    display: flex;
+    gap: 24px;
+    margin-top: 14px;
+    padding: 13px 0;
+    border-top: 1px solid #222328;
+    color: #97989e;
+    font-size: 12px;
+}
+
+.forecast {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.forecast-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 9px 5px;
+    border: 1px solid #2a2c31;
+    border-radius: 14px;
+    background: #191a1d;
+}
+
+.forecast-day span,
+.forecast-day small {
+    color: #7d7e84;
+    font-size: 10px;
+}
+
+.forecast-day strong {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.forecast-day b {
+    font-size: 11px;
+}
+
+/* Shared card headers */
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.card-header__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-header__title h2 {
+    font-size: 13px;
+}
+
+.card-header__icon {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #202125;
+    color: var(--colour-orange);
+}
+
+.health-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #73747a;
+    font-size: 10px;
+}
+
+.status-dot--offline {
+    background: var(--colour-red);
+    box-shadow: 0 0 10px rgba(255, 78, 78, 0.35);
+}
+
+.health-status--offline {
+    color: #ff7d7d;
+}
+
+.progress__value {
+    transition: width 350ms ease;
+}
+
+.muted {
+    color: #6e6f75;
+    font-size: 10px;
+}
+
+/* System card */
+
+.metric {
+    margin-top: 11px;
+}
+
+.metric__header {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    color: #7c7d83;
+    font-size: 10px;
+}
+
+.metric__header strong {
+    font-family: var(--font-mono);
+}
+
+.chart-placeholder {
+    height: 35px;
+    margin-top: 4px;
+    border-bottom: 2px solid currentColor;
+    clip-path: polygon(
+        0 62%,
+        5% 54%,
+        10% 62%,
+        20% 58%,
+        25% 72%,
+        34% 68%,
+        42% 52%,
+        52% 58%,
+        60% 48%,
+        68% 54%,
+        77% 48%,
+        86% 60%,
+        92% 52%,
+        100% 66%,
+        100% 100%,
+        0 100%
+    );
+}
+
+.chart-placeholder--orange {
+    color: var(--colour-orange);
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(255, 138, 0, 0.32),
+            rgba(255, 138, 0, 0)
+        );
+}
+
+.chart-placeholder--blue {
+    color: var(--colour-blue);
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(67, 135, 255, 0.28),
+            rgba(67, 135, 255, 0)
+        );
+}
+
+.progress {
+    height: 4px;
+    margin-top: 5px;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: #242529;
+}
+
+.progress__value {
+    height: 100%;
+    border-radius: inherit;
+}
+
+.progress__value--orange {
+    background: var(--colour-orange);
+}
+
+.progress__value--blue {
+    background: var(--colour-blue);
+}
+
+.status-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 8px;
+
+    margin-top: 20px;
+    padding-top: 20px;
+}
+
+.summary-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 58px;
+    padding: 8px;
+    border-radius: 11px;
+}
+
+.summary-tile strong {
+    margin-top: 3px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.summary-tile small {
+    margin-top: auto;
+    color: #7d7e84;
+    font-size: 7px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.summary-tile--temperature {
+    border: 1px solid #51301b;
+    background: #2f1b12;
+    color: var(--colour-orange);
+}
+
+.summary-tile--uptime {
+    border: 1px solid #163c2a;
+    background: #102a1d;
+    color: var(--colour-green);
+}
+
+/* GitHub card */
+
+.github-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 11px;
+}
+
+.github-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 58px;
+    padding: 6px;
+    border: 1px solid #282a2f;
+    border-radius: 11px;
+    background: #191a1d;
+}
+
+.github-stat strong {
+    margin-top: 1px;
+    font-size: 16px;
+}
+
+.github-stat span {
+    color: #76777d;
+    font-size: 9px;
+}
+
+.section-label {
+    margin-top: 10px;
+}
+
+.activity-list {
+    margin-top: 4px;
+}
+
+.activity-list li {
+    display: flex;
+    gap: 7px;
+    padding: 4px 2px;
+}
+
+.activity-dot {
+    flex: 0 0 auto;
+    width: 7px;
+    height: 7px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: var(--colour-green);
+}
+
+.activity-list p {
+    color: #b5b6ba;
+    font-size: 10px;
+}
+
+.activity-list small {
+    color: #686970;
+    font-size: 8px;
+}
+
+/* Calendar card */
+
+.event-list {
+    margin-top: 8px;
+}
+
+.event {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 2px;
+}
+
+.event__marker {
+    display: grid;
+    place-items: center;
+    width: 14px;
+    height: 14px;
+    border: 1px solid #54555b;
+    border-radius: 50%;
+    color: var(--colour-green);
+    font-size: 8px;
+}
+
+.event p {
+    overflow: hidden;
+    color: #b5b6bb;
+    font-size: 10px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.event small {
+    color: #6c6d73;
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+.event--completed {
+    opacity: 0.34;
+    text-decoration: line-through;
+}
+
+.tag {
+    padding: 2px 4px;
+    border-radius: var(--radius-pill);
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.tag--meeting {
+    background: #2d1748;
+    color: #b978ff;
+}
+
+.tag--code {
+    background: #102854;
+    color: #66a3ff;
+}
+
+.tag--deploy {
+    background: #4a2607;
+    color: #ff9500;
+}
+
+.add-event-button {
+    width: 100%;
+    margin-top: 5px;
+    padding: 6px;
+    border: 1px solid #292b30;
+    border-radius: 10px;
+    background: transparent;
+    color: #74757b;
+    cursor: pointer;
+    font-size: 10px;
+    transition:
+        border-color 160ms ease,
+        color 160ms ease,
+        background 160ms ease;
+}
+
+.add-event-button:hover {
+    border-color: #3a3c41;
+    background: #17181b;
+    color: #b5b6bb;
+}
+
+/* Utility colours */
+
+.text-orange {
+    color: var(--colour-orange);
+}
+
+.text-blue {
+    color: var(--colour-blue);
+}
+
+.text-green {
+    color: var(--colour-green);
+}
+
+.text-purple {
+    color: var(--colour-purple);
+}
+
+.weather-card__details span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.weather-card__details i {
+    color: #5598bc;
+}
+
+.forecast-day strong {
+    color: #69b7df;
+}
+
+.weather-attribution {
+    display: block;
+    margin-top: 6px;
+    color: #55575d;
+    font-size: 7px;
+    text-align: right;
+}
+
+.weather-attribution:hover {
+    color: #8a8b91;
+}
+
+.weather-error {
+    grid-column: 1 / -1;
+    display: grid;
+    place-items: center;
+    min-height: 70px;
+    color: #8a8b91;
+    font-size: 10px;
+    text-align: center;
+}
+
+.github-profile-link {
+    transition: color 160ms ease;
+}
+
+.github-profile-link:hover {
+    color: var(--colour-orange);
+}
+
+.activity-list li {
+    min-width: 0;
+}
+
+.activity-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: rgba(30, 215, 128, 0.1);
+    color: var(--colour-green);
+    font-size: 8px;
+}
+
+.activity-icon--error {
+    background: rgba(255, 78, 78, 0.1);
+    color: var(--colour-red);
+}
+
+.activity-content {
+    min-width: 0;
+}
+
+.activity-content p,
+.activity-content small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.calendar-page {
+    height: calc(100dvh - var(--topbar-height));
+    padding: 18px;
+
+    /* Same as your dashboard background */
+    background: var(--colour-background);
+}
+
+.calendar-card {
+    width: 100%;
+    height: 100%;
+
+    /* This is the border colour */
+    padding: 14px;
+
+    background: var(--colour-background);
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.calendar-frame {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    border: none;
+
+    /* Makes Google dark */
+    filter: invert(0.92) hue-rotate(180deg);
+}
+
+.calendar-task-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.calendar-task {
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+
+    padding: 9px 10px;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.calendar-task__marker {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--colour-accent);
+    box-shadow: 0 0 9px rgba(255, 145, 0, 0.45);
+}
+
+.calendar-task__content {
+    min-width: 0;
+}
+
+.calendar-task__title {
+    overflow: hidden;
+    margin: 0;
+
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.25;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.calendar-task__details {
+    overflow: hidden;
+    margin-top: 3px;
+
+    color: var(--colour-text-muted);
+    font-size: 8px;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.calendar-task-message {
+    padding: 18px 10px;
+    color: var(--colour-text-muted);
+    font-size: 10px;
+    text-align: center;
+}
+
+.calendar-task-message--error {
+    color: #ff7d7d;
+}
+
+/* ==========================================
+   GitHub Page
+========================================== */
+
+.github-page {
+    height: calc(100dvh - var(--topbar-height));
+    padding: var(--page-gap);
+    overflow: hidden;
+}
+
+.github-page__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.github-page__header h1 {
+    margin-top: 4px;
+    font-size: 26px;
+}
+
+.github-page__profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 14px;
+
+    color: var(--colour-text);
+    font-size: 11px;
+    font-weight: 650;
+    text-decoration: none;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.github-page__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-rows: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--page-gap);
+
+    height: calc(100% - 74px);
+}
+
+.github-profile-card,
+.github-activity-card,
+.github-repositories-card {
+    min-width: 0;
+    min-height: 0;
+    padding: var(--card-padding);
+}
+
+.github-profile-card {
+    grid-row: 1 / 3;
+}
+
+.github-activity-card {
+    overflow: hidden;
+}
+
+.github-repositories-card {
+    overflow: hidden;
+}
+
+.github-profile-card__top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.github-profile-card__avatar {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 1px solid var(--colour-border);
+}
+
+.github-profile-card__top h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.github-profile-card__bio {
+    margin-top: 18px;
+    color: var(--colour-text-muted);
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.github-profile-card__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.github-profile-card__stats > div {
+    padding: 12px 8px;
+    text-align: center;
+    border: 1px solid var(--colour-border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.github-profile-card__stats strong {
+    display: block;
+    font-size: 16px;
+}
+
+.github-profile-card__stats span {
+    display: block;
+    margin-top: 4px;
+    color: var(--colour-text-muted);
+    font-size: 8px;
+}
+
+.github-page-activity-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+    overflow: auto;
+    max-height: calc(100% - 48px);
+}
+
+.github-page-activity-list li {
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+
+    padding: 9px 10px;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.github-page-activity-list small {
+    display: block;
+    margin-top: 3px;
+    color: var(--colour-text-muted);
+    font-size: 8px;
+}
+
+.github-repository-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+
+    overflow: auto;
+    max-height: calc(100% - 48px);
+}
+
+.github-repository {
+    min-width: 0;
+    padding: 12px;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.github-repository__name {
+    display: block;
+    overflow: hidden;
+
+    color: var(--colour-text);
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.github-repository__description {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-top: 7px;
+
+    color: var(--colour-text-muted);
+    font-size: 9px;
+    line-height: 1.4;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.github-repository__meta {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+
+    color: var(--colour-text-muted);
+    font-size: 8px;
+}
+
+/* ==========================================
+   GitHub Contribution Statistics
+========================================== */
+
+.github-contribution-section {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--colour-border);
+}
+
+.github-contribution-section__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.github-contribution-section__header > div {
+    min-width: 0;
+}
+
+.github-contribution-section__header h3 {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+.github-contribution-section__header > i {
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--colour-accent);
+    font-size: 14px;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.github-contribution-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.github-contribution-stat {
+    min-width: 0;
+    padding: 12px 8px;
+
+    text-align: center;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.github-contribution-stat strong {
+    display: block;
+
+    color: var(--colour-accent);
+    font-size: 18px;
+    line-height: 1;
+}
+
+.github-contribution-stat span {
+    display: block;
+    margin-top: 5px;
+
+    color: var(--colour-text-muted);
+    font-size: 8px;
+}
+
+.github-contribution-message {
+    margin: 10px 0 0;
+    color: var(--colour-text-muted);
+    font-size: 8px;
+    line-height: 1.4;
+}
+
+/* ==========================================
+   Raspberry Pi Page
+========================================== */
+
+.raspberry-page {
+    height: calc(100dvh - var(--topbar-height));
+    padding: var(--page-gap);
+    overflow: hidden;
+}
+
+.raspberry-page__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.raspberry-page__header h1 {
+    margin-top: 4px;
+    font-size: 26px;
+}
+
+.raspberry-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 12px;
+
+    color: var(--colour-text);
+    font-size: 10px;
+    font-weight: 650;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/*
+    Row 1:
+    Overview | Performance
+
+    Row 2:
+    Overview | Temperature | Storage
+
+    Row 3:
+    Activity | Performance History
+*/
+
+.raspberry-page__grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 4fr)
+        minmax(0, 4fr)
+        minmax(0, 4fr);
+
+    grid-template-rows:
+        minmax(0, 0.9fr)
+        minmax(0, 0.9fr)
+        minmax(0, 1.2fr);
+
+    gap: var(--page-gap);
+
+    height: calc(100% - 74px);
+}
+
+.raspberry-overview-card,
+.raspberry-metrics-card,
+.raspberry-temperature-card,
+.raspberry-storage-card,
+.raspberry-activity-card,
+.raspberry-history-card {
+    min-width: 0;
+    min-height: 0;
+    padding: var(--card-padding);
+}
+
+.raspberry-overview-card {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+.raspberry-metrics-card {
+    grid-column: 2 / 4;
+    grid-row: 1;
+}
+
+.raspberry-temperature-card {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.raspberry-storage-card {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.raspberry-activity-card {
+    grid-column: 1;
+    grid-row: 3;
+    overflow: hidden;
+}
+
+.raspberry-history-card {
+    grid-column: 2 / 4;
+    grid-row: 3;
+    overflow: hidden;
+}
+
+.raspberry-device {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-top: 16px;
+}
+
+.raspberry-device__icon {
+    width: 56px;
+    height: 56px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--colour-accent);
+    font-size: 26px;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.raspberry-device h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.raspberry-device p {
+    margin-top: 4px;
+    color: var(--colour-text-muted);
+    font-size: 9px;
+}
+
+.raspberry-device-details {
+    display: grid;
+    gap: 8px;
+
+    margin-top: 18px;
+}
+
+.raspberry-device-details > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 10px;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 11px;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.raspberry-device-details dt {
+    color: var(--colour-text-muted);
+    font-size: 8px;
+}
+
+.raspberry-device-details dd {
+    margin: 0;
+
+    overflow: hidden;
+
+    font-size: 9px;
+    font-weight: 650;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.raspberry-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+
+    margin-top: 16px;
+}
+
+.raspberry-metric {
+    padding: 14px;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.raspberry-metric__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-bottom: 12px;
+}
+
+.raspberry-metric__header span {
+    color: var(--colour-text-muted);
+    font-size: 8px;
+}
+
+.raspberry-metric__header strong {
+    font-size: 14px;
+}
+
+.progress__value--green {
+    background: var(--colour-green);
+}
+
+.raspberry-temperature {
+    display: grid;
+    place-items: center;
+
+    margin-top: 18px;
+
+    text-align: center;
+}
+
+.raspberry-temperature strong {
+    color: var(--colour-accent);
+    font-size: 34px;
+    line-height: 1;
+}
+
+.raspberry-temperature span {
+    margin-top: 7px;
+    color: var(--colour-text-muted);
+    font-size: 8px;
+}
+
+.raspberry-temperature__message {
+    margin-top: 14px;
+
+    color: var(--colour-text-muted);
+    font-size: 8px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.raspberry-storage-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+
+    margin-top: 18px;
+}
+
+.raspberry-storage-summary > div {
+    padding: 12px 6px;
+
+    text-align: center;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 11px;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.raspberry-storage-summary strong {
+    display: block;
+    font-size: 13px;
+}
+
+.raspberry-storage-summary span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--colour-text-muted);
+    font-size: 8px;
+}
+
+.raspberry-activity-list {
+    display: grid;
+    gap: 8px;
+
+    margin-top: 12px;
+
+    overflow: auto;
+    max-height: calc(100% - 44px);
+}
+
+.raspberry-activity-list li {
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+
+    padding: 9px 10px;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.raspberry-activity-list p {
+    margin: 0;
+    font-size: 9px;
+}
+
+.raspberry-activity-list small {
+    display: block;
+
+    margin-top: 3px;
+
+    color: var(--colour-text-muted);
+    font-size: 8px;
+}
+
+/* ==========================================
+   Raspberry Pi Performance Chart
+========================================== */
+
+.performance-live-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--colour-text-muted);
+    font-size: 8px;
+    font-weight: 650;
+}
+
+.performance-chart {
+    position: relative;
+
+    width: 100%;
+    height: calc(100% - 74px);
+    min-height: 92px;
+    margin-top: 10px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        ),
+        rgba(255, 255, 255, 0.015);
+
+    background-size:
+        100% 25%,
+        10% 100%;
+}
+
+#pi-performance-chart {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.performance-chart__legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+
+    margin-top: 8px;
+}
+
+.performance-chart__legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--colour-text-muted);
+    font-size: 8px;
+}
+
+.performance-chart__legend strong {
+    color: var(--colour-text);
+    font-size: 9px;
+}
+
+.performance-chart__dot {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+}
+
+.performance-chart__dot--cpu {
+    background: #ff9100;
+}
+
+.performance-chart__dot--ram {
+    background: #4f91ff;
+}
+
+.performance-chart__dot--temperature {
+    background: #37d684;
+}
+
+/* ==========================================
+   Settings Page
+========================================== */
+
+.settings-page {
+    height: calc(100dvh - var(--topbar-height));
+    padding: var(--page-gap);
+    overflow: hidden;
+}
+
+.settings-page__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    margin-bottom: 14px;
+}
+
+.settings-page__header h1 {
+    margin-top: 4px;
+    font-size: 26px;
+}
+
+.settings-save-status {
+    padding: 8px 11px;
+
+    color: var(--colour-text-muted);
+    font-size: 9px;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.settings-save-status--active {
+    color: var(--colour-green);
+}
+
+.settings-page__grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    grid-template-rows:
+        repeat(2, minmax(0, 1fr));
+
+    gap: var(--page-gap);
+
+    height: calc(100% - 74px);
+}
+
+.settings-card {
+    min-width: 0;
+    min-height: 0;
+    padding: var(--card-padding);
+    overflow: auto;
+}
+
+.settings-group {
+    display: grid;
+    gap: 14px;
+
+    margin-top: 16px;
+}
+
+.settings-field {
+    display: grid;
+    gap: 6px;
+}
+
+.settings-field__label,
+.settings-fieldset legend {
+    color: var(--colour-text);
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.settings-field__description {
+    color: var(--colour-text-muted);
+    font-size: 8px;
+    line-height: 1.4;
+}
+
+.settings-input,
+.settings-select {
+    width: 100%;
+    min-height: 36px;
+    padding: 0 11px;
+
+    color: var(--colour-text);
+    font: inherit;
+    font-size: 10px;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 10px;
+    outline: none;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    transition:
+        border-color 160ms ease,
+        background 160ms ease;
+}
+
+.settings-input:focus,
+.settings-select:focus {
+    border-color: var(--colour-accent);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.settings-select option {
+    color: #ffffff;
+    background: #18191c;
+}
+
+.settings-fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.settings-colour-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+
+    margin-top: 10px;
+}
+
+.settings-colour-option {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+    gap: 6px;
+
+    padding: 10px 6px;
+
+    color: var(--colour-text-muted);
+    font-size: 8px;
+    cursor: pointer;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 11px;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.settings-colour-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.settings-colour-option:has(input:checked) {
+    color: var(--colour-text);
+    border-color: var(--swatch-colour, var(--colour-accent));
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.settings-colour-swatch {
+    width: 18px;
+    height: 18px;
+
+    border-radius: 50%;
+
+    background: var(--swatch-colour);
+    box-shadow: 0 0 10px color-mix(
+        in srgb,
+        var(--swatch-colour) 45%,
+        transparent
+    );
+}
+
+.settings-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    padding: 11px;
+
+    cursor: pointer;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 11px;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.settings-toggle strong {
+    display: block;
+    font-size: 10px;
+}
+
+.settings-toggle small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--colour-text-muted);
+    font-size: 8px;
+    line-height: 1.35;
+}
+
+.settings-toggle input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.settings-toggle__control {
+    position: relative;
+    flex: 0 0 auto;
+
+    width: 34px;
+    height: 19px;
+
+    border-radius: 999px;
+    background: #2b2d32;
+
+    transition: background 160ms ease;
+}
+
+.settings-toggle__control::after {
+    content: "";
+
+    position: absolute;
+    top: 3px;
+    left: 3px;
+
+    width: 13px;
+    height: 13px;
+
+    border-radius: 50%;
+    background: #888a90;
+
+    transition:
+        transform 160ms ease,
+        background 160ms ease;
+}
+
+.settings-toggle input:checked + .settings-toggle__control {
+    background: color-mix(
+        in srgb,
+        var(--colour-accent) 35%,
+        #242529
+    );
+}
+
+.settings-toggle input:checked +
+.settings-toggle__control::after {
+    transform: translateX(15px);
+    background: var(--colour-accent);
+}
+
+.settings-about {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 16px;
+}
+
+.settings-about__logo {
+    width: 50px;
+    height: 50px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--colour-accent);
+    font-size: 17px;
+    font-weight: 800;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.settings-about h3 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.settings-about p {
+    margin-top: 4px;
+    color: var(--colour-text-muted);
+    font-size: 8px;
+}
+
+.settings-about__details {
+    display: grid;
+    gap: 7px;
+
+    margin-top: 14px;
+}
+
+.settings-about__details > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 8px 10px;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 9px;
+
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.settings-about__details dt {
+    color: var(--colour-text-muted);
+    font-size: 8px;
+}
+
+.settings-about__details dd {
+    margin: 0;
+    font-size: 8px;
+    font-weight: 650;
+}
+
+.settings-reset-button {
+    width: 100%;
+    min-height: 34px;
+    margin-top: 12px;
+
+    color: #ff7d7d;
+    font-size: 9px;
+    font-weight: 650;
+    cursor: pointer;
+
+    border: 1px solid rgba(255, 125, 125, 0.25);
+    border-radius: 10px;
+
+    background: rgba(255, 125, 125, 0.05);
+}
+
+.settings-reset-button:hover {
+    background: rgba(255, 125, 125, 0.1);
+}
+
+.animations-disabled *,
+.animations-disabled *::before,
+.animations-disabled *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* ==========================================
+   Settings location autocomplete
+========================================== */
+
+.settings-location-field {
+    position: relative;
+}
+
+.settings-location-search {
+    position: relative;
+}
+
+.settings-location-search > i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+
+    z-index: 1;
+
+    color: var(--colour-text-muted);
+    font-size: 10px;
+
+    pointer-events: none;
+
+    transform: translateY(-50%);
+}
+
+.settings-location-input {
+    padding-right: 38px;
+    padding-left: 34px;
+}
+
+.settings-location-loading {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+
+    color: var(--colour-accent);
+    font-size: 10px;
+
+    transform: translateY(-50%);
+}
+
+.settings-location-results {
+    position: absolute;
+    top: calc(100% - 30px);
+    right: 0;
+    left: 0;
+
+    z-index: 20;
+
+    display: grid;
+    gap: 4px;
+
+    max-height: 190px;
+    padding: 6px;
+
+    overflow-y: auto;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 12px;
+
+    background: #18191c;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.settings-location-results[hidden] {
+    display: none;
+}
+
+.settings-location-result {
+    width: 100%;
+    padding: 9px 10px;
+
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: center;
+    gap: 9px;
+
+    color: var(--colour-text);
+    text-align: left;
+    cursor: pointer;
+
+    border: 0;
+    border-radius: 9px;
+
+    background: transparent;
+}
+
+.settings-location-result:hover,
+.settings-location-result:focus-visible {
+    outline: none;
+    background: rgba(255, 255, 255, 0.055);
+}
+
+.settings-location-result__icon {
+    width: 24px;
+    height: 24px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--colour-accent);
+    font-size: 9px;
+
+    border-radius: 8px;
+    background: rgba(255, 145, 0, 0.1);
+}
+
+.settings-location-result__content {
+    min-width: 0;
+}
+
+.settings-location-result__name {
+    display: block;
+
+    overflow: hidden;
+
+    font-size: 10px;
+    font-weight: 650;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.settings-location-result__details {
+    display: block;
+
+    overflow: hidden;
+    margin-top: 3px;
+
+    color: var(--colour-text-muted);
+    font-size: 8px;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.settings-location-selected {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-top: 8px;
+    padding: 8px 10px;
+
+    color: var(--colour-text-muted);
+    font-size: 8px;
+
+    border: 1px solid rgba(55, 214, 132, 0.2);
+    border-radius: 9px;
+
+    background: rgba(55, 214, 132, 0.045);
+}
+
+.settings-location-selected > i {
+    color: var(--colour-green);
+}
+
+.settings-location-selected strong {
+    color: var(--colour-text);
+}
+
+.settings-location-message {
+    min-height: 12px;
+    margin: 5px 0 0;
+
+    color: var(--colour-text-muted);
+    font-size: 8px;
+}
+
+.settings-location-message--error {
+    color: #ff7d7d;
+}
+
+.calendar-page {
+    padding: 24px;
+}
+
+.calendar-native-card {
+    min-height: calc(100vh - 120px);
+    padding: 28px;
+    background: var(--colour-surface);
+    border: 1px solid var(--colour-border);
+    border-radius: 24px;
+    box-shadow: var(--shadow-card);
+}
+
+.calendar-native-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--colour-border);
+}
+
+.calendar-native-header h1 {
+    margin-top: 4px;
+    font-size: 30px;
+}
+
+.calendar-native-events {
+    display: grid;
+    gap: 14px;
+}
+
+.calendar-native-event {
+    display: grid;
+    grid-template-columns: 90px 5px 1fr;
+    gap: 18px;
+    align-items: stretch;
+    padding: 18px;
+    background: var(--colour-surface-soft);
+    border: 1px solid var(--colour-border);
+    border-radius: 18px;
+}
+
+.calendar-native-event__time {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    color: var(--colour-text-muted);
+}
+
+.calendar-native-event__bar {
+    border-radius: 999px;
+    background: var(--colour-accent);
+}
+
+.calendar-native-event__content h2 {
+    margin: 0 0 7px;
+    font-size: 18px;
+}
+
+.calendar-native-event__content p,
+.calendar-native-event__content small {
+    display: block;
+    margin: 5px 0 0;
+    color: var(--colour-text-muted);
+}
+
+.calendar-empty-state {
+    display: grid;
+    place-items: center;
+    min-height: 340px;
+    text-align: center;
+    color: var(--colour-text-muted);
+}
+
+.calendar-empty-state i {
+    margin-bottom: 16px;
+    font-size: 46px;
+    color: var(--colour-accent);
+}
+
+.calendar-empty-state h2 {
+    margin: 0 0 8px;
+    color: var(--colour-text);
+}
+
+.calendar-task--next {
+    border-color: var(--colour-accent);
+}
+
+.calendar-task--next .calendar-task__marker {
+    background: var(--colour-accent);
+}
+
+.calendar-page {
+    padding: 28px;
+}
+
+.calendar-app {
+    overflow: hidden;
+    background: var(--colour-surface);
+    border: 1px solid var(--colour-border);
+    border-radius: 24px;
+    box-shadow: var(--shadow-card);
+}
+
+.calendar-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--colour-border);
+}
+
+.calendar-toolbar__navigation,
+.calendar-view-switcher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.calendar-toolbar__title {
+    margin: 0;
+    font-size: 26px;
+    text-align: center;
+}
+
+.calendar-icon-button,
+.calendar-today-button,
+.calendar-view-button {
+    min-height: 38px;
+    padding: 0 14px;
+    color: var(--colour-text);
+    background: var(--colour-surface-soft);
+    border: 1px solid var(--colour-border);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.calendar-icon-button {
+    width: 40px;
+    padding: 0;
+}
+
+.calendar-view-button--active {
+    color: #111;
+    background: var(--colour-accent);
+    border-color: var(--colour-accent);
+}
+
+.calendar-status {
+    min-height: 22px;
+    padding: 8px 24px 0;
+    color: var(--colour-text-muted);
+    font-size: 13px;
+}
+
+.calendar-content {
+    padding: 0 24px 24px;
+}
+
+.calendar-weekdays,
+.calendar-month-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-weekdays {
+    border: 1px solid var(--colour-border);
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+    overflow: hidden;
+}
+
+.calendar-weekdays span {
+    padding: 12px 8px;
+    color: var(--colour-text-muted);
+    background: var(--colour-surface-soft);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.calendar-month-grid {
+    overflow: hidden;
+    border-top: 1px solid var(--colour-border);
+    border-left: 1px solid var(--colour-border);
+    border-radius: 0 0 16px 16px;
+}
+
+.calendar-month-day {
+    min-width: 0;
+    min-height: 108px;
+    padding: 8px;
+    color: var(--colour-text);
+    background: transparent;
+    border: 0;
+    border-right: 1px solid var(--colour-border);
+    border-bottom: 1px solid var(--colour-border);
+    text-align: left;
+    cursor: pointer;
+}
+
+.calendar-month-day:hover {
+    background: var(--colour-surface-soft);
+}
+
+.calendar-month-day--outside {
+    opacity: 0.4;
+}
+
+.calendar-month-day--today {
+    box-shadow: none;
+}
+
+.calendar-month-day__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin-bottom: 5px;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.calendar-month-day--today .calendar-month-day__number {
+    color: var(--colour-orange);
+    background: transparent;
+    border: none;
+    font-weight: 800;
+}
+
+.calendar-month-day__events {
+    display: block;
+}
+
+.calendar-month-event {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+.calendar-month-event__dot {
+    flex: 0 0 6px;
+    width: 6px;
+    height: 6px;
+    background: var(--colour-accent);
+    border-radius: 50%;
+}
+
+.calendar-month-event__text {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.calendar-month-more {
+    display: block;
+    margin-top: 5px;
+    color: var(--colour-text-muted);
+    font-size: 11px;
+}
+
+.calendar-week-view {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.calendar-week-day {
+    flex: 1 0 145px;
+    min-width: 145px;
+    overflow: hidden;
+    background: var(--colour-surface-soft);
+    border: 1px solid var(--colour-border);
+    border-radius: 15px;
+}
+
+.calendar-week-day__header {
+    padding: 10px;
+    border-bottom: 1px solid var(--colour-border);
+}
+
+.calendar-week-day__header button {
+    width: 100%;
+    color: var(--colour-text);
+    background: transparent;
+    border: 0;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.calendar-week-day__events {
+    display: grid;
+    gap: 8px;
+    padding: 10px;
+}
+
+.calendar-no-events {
+    color: var(--colour-text-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.calendar-day-header {
+    margin-bottom: 16px;
+}
+
+.calendar-day-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.calendar-day-events,
+.calendar-agenda-day__events {
+    display: grid;
+    gap: 12px;
+}
+
+.calendar-event {
+    display: flex;
+    gap: 14px;
+    padding: 16px;
+    background: var(--colour-surface-soft);
+    border: 1px solid var(--colour-border);
+    border-radius: 14px;
+}
+
+.calendar-event--compact {
+    gap: 8px;
+    padding: 10px;
+}
+
+.calendar-event__marker {
+    flex: 0 0 4px;
+    width: 4px;
+    border-radius: 999px;
+    background: var(--colour-accent);
+}
+
+.calendar-event__body {
+    min-width: 0;
+}
+
+.calendar-event__time {
+    margin: 0 0 4px;
+    color: var(--colour-accent);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.calendar-event__title {
+    margin: 0;
+    font-size: 16px;
+}
+
+.calendar-event--compact
+.calendar-event__title {
+    overflow: hidden;
+    font-size: 13px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.calendar-event__location {
+    margin: 7px 0 0;
+    color: var(--colour-text-muted);
+    font-size: 13px;
+}
+
+.calendar-agenda {
+    display: grid;
+    gap: 24px;
+}
+
+.calendar-agenda-day h2 {
+    margin: 0 0 10px;
+    color: var(--colour-text-muted);
+    font-size: 15px;
+}
+
+.calendar-empty-state {
+    display: grid;
+    place-items: center;
+    min-height: 360px;
+    text-align: center;
+    color: var(--colour-text-muted);
+}
+
+.calendar-empty-state i {
+    margin-bottom: 14px;
+    color: var(--colour-accent);
+    font-size: 42px;
+}
+
+.calendar-empty-state h2 {
+    margin: 0 0 7px;
+    color: var(--colour-text);
+}
+
+.calendar-empty-state p {
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .calendar-page {
+        padding: 16px;
+    }
+
+    .calendar-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .calendar-toolbar__title {
+        order: -1;
+        width: 100%;
+    }
+
+    .calendar-toolbar__navigation,
+    .calendar-view-switcher {
+        flex: 1;
+    }
+
+    .calendar-view-switcher {
+        justify-content: flex-end;
+    }
+
+    .calendar-content {
+        padding: 0 12px 16px;
+    }
+
+    .calendar-month-day {
+        min-height: 85px;
+        padding: 5px;
+    }
+
+    .calendar-month-event__text {
+        display: none;
+    }
+}
+
+/* ==========================================
+   Dashboard Spotify mini-player
+========================================== */
+
+/*
+    Override the dashboard grid to provide four equal
+    cards on the lower row while preserving the original
+    7/5 hero and weather ratio on the upper row.
+*/
+
+.dashboard-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.hero-card {
+    grid-column: 1 / 8;
+    grid-row: 1;
+}
+
+.weather-card {
+    grid-column: 8 / 13;
+    grid-row: 1;
+}
+
+.system-card {
+    grid-column: 1 / 4;
+    grid-row: 2;
+}
+
+.github-card {
+    grid-column: 4 / 7;
+    grid-row: 2;
+}
+
+.calendar-card {
+    grid-column: 7 / 10;
+    grid-row: 2;
+}
+
+/* ==========================================
+   Spotify — large vertical player
+========================================== */
+
+.spotify-card {
+    grid-column: 10 / 13;
+    grid-row: 2;
+
+    min-width: 0;
+    min-height: 0;
+    padding: 18px;
+
+    display: flex;
+    flex-direction: column;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(30, 215, 96, 0.14),
+            transparent 48%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(30, 215, 96, 0.035),
+            rgba(255, 255, 255, 0)
+        ),
+        var(--colour-surface);
+}
+
+.spotify-card .card-header {
+    flex: 0 0 auto;
+}
+
+.spotify-card__icon {
+    color: #1ed760;
+}
+
+.spotify-status {
+    overflow: hidden;
+    max-width: 100px;
+
+    color: var(--colour-text-muted);
+    font-size: 9px;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.spotify-status--connected {
+    color: #65e58f;
+}
+
+.spotify-status--error {
+    color: #ff7d7d;
+}
+
+/* Main player layout */
+
+.spotify-player {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 16px;
+}
+
+/* Large artwork */
+
+.spotify-player__artwork-wrap {
+    position: relative;
+
+    width: min(100%, 220px);
+    aspect-ratio: 1 / 1;
+
+    flex: 0 1 auto;
+
+    overflow: hidden;
+
+    border: 1px solid #34363b;
+    border-radius: 18px;
+
+    background: #191a1d;
+
+    box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.38),
+        0 0 30px rgba(30, 215, 96, 0.06);
+}
+
+.spotify-player__artwork {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.spotify-player__artwork-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: grid;
+    place-items: center;
+
+    color: #1ed760;
+    font-size: 48px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 215, 96, 0.14),
+            rgba(255, 255, 255, 0.015)
+        );
+}
+
+/* Content below artwork */
+
+.spotify-player__content {
+    width: min(100%, 260px);
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    margin-top: 16px;
+}
+
+.spotify-player__track {
+    min-width: 0;
+    text-align: center;
+}
+
+.spotify-player__track a {
+    display: block;
+    overflow: hidden;
+
+    color: var(--colour-text);
+    text-decoration: none;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.spotify-player__track a:hover {
+    color: #1ed760;
+}
+
+.spotify-player__track strong {
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+.spotify-player__track > span {
+    display: block;
+    overflow: hidden;
+
+    margin-top: 7px;
+
+    color: var(--colour-text-muted);
+    font-size: 11px;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Progress */
+
+.spotify-progress {
+    width: 100%;
+    margin-top: 16px;
+}
+
+.spotify-progress__bar {
+    height: 5px;
+    overflow: hidden;
+
+    border-radius: 999px;
+    background: #303238;
+}
+
+.spotify-progress__value {
+    width: 0;
+    height: 100%;
+
+    border-radius: inherit;
+    background: #1ed760;
+
+    transition: width 450ms linear;
+}
+
+.spotify-progress__times {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 6px;
+
+    color: #74767c;
+    font-family: var(--font-mono);
+    font-size: 8px;
+}
+
+/* Playback controls */
+
+.spotify-controls {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns:
+        40px
+        48px
+        40px;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    margin-top: 14px;
+}
+
+.spotify-control-button {
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
+    color: #b9bbc0;
+    font-size: 15px;
+    cursor: pointer;
+
+    border: 1px solid #393b41;
+    border-radius: 50%;
+
+    background: #202125;
+
+    transition:
+        transform 150ms ease,
+        color 150ms ease,
+        border-color 150ms ease,
+        background 150ms ease;
+}
+
+.spotify-control-button:hover:not(:disabled) {
+    color: white;
+    border-color: #505259;
+    background: #292b30;
+    transform: scale(1.05);
+}
+
+.spotify-control-button--primary {
+    width: 48px;
+    height: 48px;
+
+    color: #0b100d;
+    font-size: 18px;
+
+    border-color: #1ed760;
+    background: #1ed760;
+}
+
+.spotify-control-button--primary:hover:not(:disabled) {
+    color: #0b100d;
+    border-color: #33e574;
+    background: #33e574;
+}
+
+.spotify-control-button:disabled {
+    cursor: default;
+    opacity: 0.35;
+}
+
+/* Put volume on its own full-width row */
+
+.spotify-volume {
+    grid-column: 1 / 4;
+
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-top: 5px;
+
+    color: #7b7d83;
+    font-size: 10px;
+}
+
+.spotify-volume input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 4px;
+
+    cursor: pointer;
+    accent-color: #1ed760;
+}
+
+.spotify-volume input:disabled {
+    cursor: default;
+    opacity: 0.35;
+}
+
+/* Connection button */
+
+.spotify-connect-button {
+    width: 100%;
+    min-height: 36px;
+
+    margin-top: 14px;
+
+    color: #0d120f;
+    font-size: 10px;
+    font-weight: 750;
+    cursor: pointer;
+
+    border: 0;
+    border-radius: 999px;
+
+    background: #1ed760;
+}
+
+.spotify-connect-button[hidden] {
+    display: none;
+}
+
+/* Device / status message */
+
+.spotify-message {
+    overflow: hidden;
+
+    min-height: 12px;
+    margin-top: 10px;
+
+    color: var(--colour-text-muted);
+    font-size: 8px;
+    line-height: 1.4;
+    text-align: center;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Shorter dashboard heights */
+
+@media (max-height: 760px) {
+    .spotify-card {
+        padding: 14px;
+    }
+
+    .spotify-player {
+        margin-top: 10px;
+    }
+
+    .spotify-player__artwork-wrap {
+        width: min(100%, 150px);
+        border-radius: 15px;
+    }
+
+    .spotify-player__content {
+        width: min(100%, 240px);
+        margin-top: 11px;
+    }
+
+    .spotify-player__track strong {
+        font-size: 14px;
+    }
+
+    .spotify-player__track > span {
+        margin-top: 4px;
+        font-size: 9px;
+    }
+
+    .spotify-progress {
+        margin-top: 10px;
+    }
+
+    .spotify-controls {
+        margin-top: 9px;
+    }
+
+    .spotify-control-button {
+        width: 34px;
+        height: 34px;
+    }
+
+    .spotify-control-button--primary {
+        width: 42px;
+        height: 42px;
+    }
+
+    .spotify-message {
+        margin-top: 6px;
+    }
+}
+
+/* Narrow Spotify card */
+
+@media (max-width: 1050px) {
+    .spotify-player__artwork-wrap {
+        width: min(100%, 145px);
+    }
+
+    .spotify-player__content {
+        width: 100%;
+    }
+
+    .spotify-player__track strong {
+        font-size: 14px;
+    }
+
+    .spotify-controls {
+        grid-template-columns:
+            34px
+            42px
+            34px;
+        gap: 10px;
+    }
+
+    .spotify-control-button {
+        width: 34px;
+        height: 34px;
+    }
+
+    .spotify-control-button--primary {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+/* ==========================================
+   Dashboard card filler sections
+========================================== */
+
+.github-card,
+.calendar-card {
+    display: flex;
+    flex-direction: column;
+}
+
+/* GitHub yearly summary */
+
+.github-dashboard-summary {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--colour-border);
+}
+
+.github-dashboard-summary__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.github-dashboard-summary__header .section-label {
+    margin: 0;
+}
+
+.github-dashboard-summary__header strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+}
+
+.github-dashboard-summary__header > i {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--colour-green);
+    font-size: 13px;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 11px;
+
+    background: rgba(30, 215, 128, 0.07);
+}
+
+.github-dashboard-contributions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.github-dashboard-contributions > div {
+    min-width: 0;
+    padding: 12px 8px;
+
+    text-align: center;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.github-dashboard-contributions strong {
+    display: block;
+
+    color: var(--colour-green);
+    font-family: var(--font-mono);
+    font-size: 17px;
+}
+
+.github-dashboard-contributions span {
+    display: block;
+    margin-top: 5px;
+
+    color: var(--colour-text-muted);
+    font-size: 8px;
+}
+
+/* Calendar day summary */
+
+.calendar-dashboard-summary {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--colour-border);
+}
+
+.calendar-dashboard-summary__date {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.calendar-dashboard-summary__date > span {
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    color: #111;
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 800;
+
+    border-radius: 14px;
+    background: var(--colour-orange);
+}
+
+.calendar-dashboard-summary__date strong {
+    display: block;
+    font-size: 13px;
+}
+
+.calendar-dashboard-summary__date small {
+    display: block;
+    margin-top: 4px;
+
+    color: var(--colour-text-muted);
+    font-size: 9px;
+}
+
+.calendar-dashboard-summary__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.calendar-dashboard-summary__stats > div {
+    padding: 11px 8px;
+
+    text-align: center;
+
+    border: 1px solid var(--colour-border);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.calendar-dashboard-summary__stats strong {
+    display: block;
+
+    color: var(--colour-orange);
+    font-family: var(--font-mono);
+    font-size: 15px;
+}
+
+.calendar-dashboard-summary__stats span {
+    display: block;
+    margin-top: 4px;
+
+    color: var(--colour-text-muted);
+    font-size: 8px;
+}
+
+.calendar-dashboard-button {
+    width: 100%;
+    min-height: 38px;
+    margin-top: 10px;
+    padding: 0 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: var(--colour-text);
+    font-size: 9px;
+    font-weight: 700;
+    text-decoration: none;
+
+    border: 1px solid rgba(255, 145, 0, 0.25);
+    border-radius: 11px;
+
+    background: rgba(255, 145, 0, 0.07);
+
+    transition:
+        border-color 160ms ease,
+        background 160ms ease;
+}
+
+.calendar-dashboard-button:hover {
+    border-color: var(--colour-orange);
+    background: rgba(255, 145, 0, 0.13);
+}
+
+/* ==========================================
+   Calendar full-height final fix
+========================================== */
+
+.calendar-page {
+    width: 100%;
+    height: calc(100dvh - var(--topbar-height));
+    padding: 12px;
+    overflow: hidden;
+}
+
+.calendar-app {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    display: grid;
+    grid-template-rows:
+        auto
+        auto
+        minmax(0, 1fr);
+
+    overflow: hidden;
+}
+
+/* Fixed-height header areas */
+
+.calendar-toolbar {
+    min-height: 0;
+    flex: none;
+    padding: 12px 18px;
+}
+
+.calendar-status {
+    min-height: 8px;
+    height: auto;
+    padding: 3px 18px 0;
+}
+
+/* Area containing the selected calendar view */
+
+.calendar-content {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+
+    padding: 0 12px 12px;
+    overflow: hidden;
+}
+
+
+
+.calendar-content > div {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+}
+
+/* Month view wrapper */
+
+.calendar-content > div:has(.calendar-month-grid) {
+    display: grid;
+    grid-template-rows:
+        auto
+        minmax(0, 1fr);
+}
+
+
+.calendar-content:has(> .calendar-month-grid) {
+    grid-template-rows:
+        auto
+        minmax(0, 1fr);
+}
+
+/* Weekday heading */
+
+.calendar-weekdays {
+    min-height: 0;
+    flex: none;
+}
+
+.calendar-weekdays span {
+    padding: 8px 5px;
+    font-size: 11px;
+}
+
+/* Six equal month rows */
+
+.calendar-month-grid {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    display: grid;
+    grid-template-columns:
+        repeat(7, minmax(0, 1fr));
+
+    grid-template-rows:
+        repeat(6, minmax(0, 1fr));
+
+    grid-auto-rows: minmax(0, 1fr);
+
+    overflow: hidden;
+}
+
+/* Allow each day to stretch with its row */
+
+.calendar-month-day {
+    width: auto;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+
+    padding: 7px 10px;
+    overflow: hidden;
+}
+
+.calendar-month-day__number {
+    width: 22px;
+    height: 22px;
+    margin-bottom: 3px;
+    font-size: 12px;
+}
+
+.calendar-month-event {
+    margin-top: 2px;
+    font-size: 10px;
+}
+
+/* Other calendar views remain scrollable */
+
+.calendar-week-view,
+.calendar-day-events,
+.calendar-agenda {
+    min-height: 0;
+    max-height: 100%;
+    overflow: auto;
+}
+
+/* Short landscape displays */
+
+@media (max-height: 800px) {
+    .calendar-page {
+        padding: 8px;
+    }
+
+    .calendar-toolbar {
+        padding: 9px 14px;
+    }
+
+    .calendar-toolbar__title {
+        font-size: 21px;
+    }
+
+    .calendar-icon-button,
+    .calendar-today-button,
+    .calendar-view-button {
+        min-height: 32px;
+    }
+
+    .calendar-content {
+        padding: 0 8px 8px;
+    }
+
+    .calendar-weekdays span {
+        padding: 6px 4px;
+    }
+
+    .calendar-month-day {
+        padding: 4px 7px;
+    }
+
+    .calendar-month-day__number {
+        width: 19px;
+        height: 19px;
+        font-size: 11px;
+    }
+}
+
+/* ==========================================
+   System status four-tile summary
+========================================== */
+
+.status-summary {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 8px;
+
+    margin-top: 10px;
+}
+
+.summary-tile {
+    min-width: 0;
+    min-height: 82px;
+    padding: 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+}
+
+.summary-tile__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 15px;
+
+    font-size: 11px;
+}
+
+.summary-tile > strong {
+    display: block;
+    overflow: hidden;
+
+    max-width: 100%;
+    margin-top: 7px;
+
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.1;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.summary-tile > small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #85868c;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.summary-tile__details {
+    display: block;
+    overflow: hidden;
+
+    max-width: 100%;
+    margin-top: 5px;
+
+    color: #85868c;
+    font-family: var(--font-mono);
+    font-size: 7px;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Temperature */
+
+.summary-tile--temperature {
+    color: var(--colour-orange);
+
+    border: 1px solid rgba(255, 138, 0, 0.3);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 138, 0, 0.13),
+            rgba(255, 138, 0, 0.04)
+        ),
+        #211710;
+}
+
+/* Uptime */
+
+.summary-tile--uptime {
+    color: var(--colour-green);
+
+    border: 1px solid rgba(30, 215, 128, 0.24);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 215, 128, 0.12),
+            rgba(30, 215, 128, 0.035)
+        ),
+        #10241a;
+}
+
+/* Disk */
+
+.summary-tile--disk {
+    color: #b768ff;
+
+    border: 1px solid rgba(183, 104, 255, 0.28);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(183, 104, 255, 0.13),
+            rgba(183, 104, 255, 0.035)
+        ),
+        #1c1425;
+}
+
+/* Network */
+
+.summary-tile--network {
+    color: var(--colour-blue);
+
+    border: 1px solid rgba(67, 135, 255, 0.26);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(67, 135, 255, 0.13),
+            rgba(67, 135, 255, 0.035)
+        ),
+        #111b2a;
+}
+
+.summary-tile__network-line {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.summary-tile__network-line > i {
+    flex: 0 0 auto;
+    font-size: 10px;
+}
+
+.summary-tile__network-line > strong {
+    overflow: hidden;
+
+    min-width: 0;
+
+    font-family: var(--font-mono);
+    font-size: 12px;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.summary-tile__network-line--second {
+    margin-top: 10px;
+}
+
+/* Keep the system card compact */
+
+.system-card .metric {
+    margin-top: 10px;
+}
+
+.system-card .chart-placeholder {
+    height: 27px;
+}
+
+.system-card .progress {
+    margin-top: 4px;
+}
+
+/* Smaller landscape displays */
+
+@media (max-height: 800px) {
+    .status-summary {
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .summary-tile {
+        min-height: 70px;
+        padding: 8px;
+    }
+
+    .summary-tile > strong {
+        margin-top: 5px;
+        font-size: 11px;
+    }
+
+    .summary-tile__network-line > strong {
+        font-size: 10px;
+    }
+
+    .summary-tile__network-line--second {
+        margin-top: 7px;
+    }
+}
+
+.summary-tile--network {
+    justify-content: center;
+}
+
+.summary-tile__network-line {
+    gap: 5px;
+}
+
+.summary-tile__network-line--second {
+    margin-top: 8px;
+}
+
+.summary-tile--network small {
+    margin-top: 3px;
+}
+
+/* ==========================================
+   PiHub tablet layout
+   Target: 1280 × 800 landscape
+========================================== */
+
+@media
+    (max-width: 1280px)
+    and (max-height: 800px)
+    and (orientation: landscape) {
+
+    :root {
+        --page-gap: 8px;
+        --card-padding: 12px;
+        --topbar-height: 52px;
+    }
+
+    body {
+        overflow: hidden;
+    }
+
+    /* Top navigation */
+
+    .topbar {
+        height: var(--topbar-height);
+        min-height: var(--topbar-height);
+        gap: 8px;
+        padding: 0 10px;
+    }
+
+    .brand__logo {
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+        font-size: 12px;
+    }
+
+    .navigation {
+        gap: 4px;
+        margin-left: 8px;
+    }
+
+    .navigation__link {
+        height: 36px;
+        gap: 7px;
+        padding: 0 11px;
+        border-radius: 14px;
+        font-size: 11px;
+    }
+
+    .navigation__icon {
+        width: 15px;
+        font-size: 13px;
+    }
+
+    .navigation__link--active::after {
+        bottom: 3px;
+        width: 34px;
+        height: 2px;
+    }
+
+    /* Main dashboard */
+
+    .dashboard {
+        height: calc(100dvh - var(--topbar-height));
+        padding: var(--page-gap);
+        overflow: hidden;
+    }
+
+    .dashboard-grid {
+        width: 100%;
+        height: 100%;
+        gap: var(--page-gap);
+
+        grid-template-columns:
+            repeat(12, minmax(0, 1fr));
+
+        grid-template-rows:
+            minmax(0, 0.82fr)
+            minmax(0, 1.18fr);
+    }
+
+    .hero-card,
+    .weather-card,
+    .system-card,
+    .github-card,
+    .calendar-card,
+    .spotify-card {
+        min-width: 0;
+        min-height: 0;
+        padding: var(--card-padding);
+    }
+
+    /* Hero */
+
+    .hero-card {
+        gap: 12px;
+    }
+
+    .status-label,
+    .eyebrow,
+    .section-label {
+        font-size: 7px;
+        letter-spacing: 0.12em;
+    }
+
+    .hero-card__main h1,
+    .hero-card__title {
+        margin-top: 8px;
+        font-size: 23px;
+        line-height: 1.1;
+    }
+
+    .hero-card__date {
+        margin-top: 4px;
+        font-size: 11px;
+    }
+
+    .clock {
+        margin-top: 17px;
+        font-size: 48px;
+    }
+
+    .clock__seconds {
+        margin-left: 7px;
+        font-size: 20px;
+    }
+
+    .hero-card__sidebar {
+        min-width: 190px;
+        max-width: 230px;
+        gap: 6px;
+    }
+
+    .status-pill {
+        min-height: 27px;
+        padding: 0 9px;
+        font-size: 9px;
+    }
+
+    .quick-stats {
+        grid-template-columns:
+            repeat(4, minmax(38px, 1fr));
+
+        gap: 4px;
+        margin-top: 4px;
+        padding: 6px;
+        border-radius: 12px;
+    }
+
+    .quick-stat__value {
+        font-size: 10px;
+    }
+
+    .quick-stat span {
+        font-size: 6px;
+    }
+
+    /* Weather */
+
+    .weather-card__top {
+        gap: 12px;
+    }
+
+    .weather-card__temperature {
+        margin-top: 2px;
+        font-size: 42px;
+    }
+
+    .weather-card__condition {
+        margin-top: 5px;
+        font-size: 12px;
+    }
+
+    .weather-card__icon {
+        font-size: 39px;
+    }
+
+    .weather-card__details {
+        gap: 12px;
+        margin-top: 8px;
+        padding: 8px 0;
+        font-size: 9px;
+    }
+
+    .forecast {
+        gap: 5px;
+    }
+
+    .forecast-day {
+        padding: 6px 3px;
+        border-radius: 10px;
+    }
+
+    .forecast-day span,
+    .forecast-day small {
+        font-size: 7px;
+    }
+
+    .forecast-day strong {
+        margin: 2px 0;
+        font-size: 11px;
+    }
+
+    .forecast-day b {
+        font-size: 9px;
+    }
+
+    .weather-attribution {
+        margin-top: 3px;
+        font-size: 5px;
+    }
+
+    /* Shared card headings */
+
+    .card-header {
+        gap: 8px;
+    }
+
+    .card-header__title {
+        gap: 6px;
+    }
+
+    .card-header__title h2 {
+        font-size: 11px;
+    }
+
+    .card-header__icon {
+        width: 24px;
+        height: 24px;
+        font-size: 10px;
+    }
+
+    .health-status,
+    .spotify-status {
+        font-size: 8px;
+    }
+
+    /* System card */
+
+    .system-card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .system-card .metric {
+        margin-top: 7px;
+    }
+
+    .metric__header {
+        font-size: 8px;
+    }
+
+    .system-card .chart-placeholder {
+        height: 22px;
+        margin-top: 2px;
+    }
+
+    .system-card .progress {
+        height: 3px;
+        margin-top: 3px;
+    }
+
+    .status-summary {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 5px;
+        margin-top: auto;
+        padding-top: 8px;
+    }
+
+    .summary-tile {
+        min-height: 62px;
+        padding: 7px;
+        border-radius: 10px;
+    }
+
+    .summary-tile__icon {
+        min-height: 11px;
+        font-size: 9px;
+    }
+
+    .summary-tile > strong {
+        margin-top: 4px;
+        font-size: 10px;
+    }
+
+    .summary-tile > small,
+    .summary-tile__details {
+        margin-top: 3px;
+        font-size: 6px;
+    }
+
+    .summary-tile__network-line > i {
+        font-size: 8px;
+    }
+
+    .summary-tile__network-line > strong {
+        font-size: 9px;
+    }
+
+    .summary-tile__network-line--second {
+        margin-top: 5px;
+    }
+
+    /* GitHub card */
+
+    .github-stats {
+        gap: 4px;
+        margin-top: 7px;
+    }
+
+    .github-stat {
+        min-height: 46px;
+        padding: 4px;
+        border-radius: 9px;
+    }
+
+    .github-stat strong {
+        font-size: 13px;
+    }
+
+    .github-stat span {
+        font-size: 7px;
+    }
+
+    .section-label {
+        margin-top: 7px;
+    }
+
+    .activity-list {
+        margin-top: 2px;
+    }
+
+    .activity-list li {
+        gap: 5px;
+        padding: 3px 1px;
+    }
+
+    .activity-icon {
+        width: 15px;
+        height: 15px;
+        font-size: 6px;
+    }
+
+    .activity-list p {
+        font-size: 8px;
+    }
+
+    .activity-list small {
+        font-size: 6px;
+    }
+
+    .github-dashboard-summary {
+        padding-top: 8px;
+    }
+
+    .github-dashboard-summary__header strong {
+        margin-top: 2px;
+        font-size: 10px;
+    }
+
+    .github-dashboard-summary__header > i {
+        width: 27px;
+        height: 27px;
+        font-size: 10px;
+    }
+
+    .github-dashboard-contributions {
+        gap: 5px;
+        margin-top: 7px;
+    }
+
+    .github-dashboard-contributions > div {
+        padding: 7px 4px;
+        border-radius: 9px;
+    }
+
+    .github-dashboard-contributions strong {
+        font-size: 12px;
+    }
+
+    .github-dashboard-contributions span {
+        margin-top: 3px;
+        font-size: 6px;
+    }
+
+    /* Calendar dashboard card */
+
+    .event-list {
+        margin-top: 5px;
+    }
+
+    .calendar-task {
+        gap: 7px;
+        padding: 6px 7px;
+        border-radius: 9px;
+    }
+
+    .calendar-task__title {
+        font-size: 9px;
+    }
+
+    .calendar-task__details {
+        margin-top: 2px;
+        font-size: 7px;
+    }
+
+    .calendar-dashboard-summary {
+        padding-top: 8px;
+    }
+
+    .calendar-dashboard-summary__date {
+        gap: 8px;
+    }
+
+    .calendar-dashboard-summary__date > span {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        font-size: 16px;
+    }
+
+    .calendar-dashboard-summary__date strong {
+        font-size: 10px;
+    }
+
+    .calendar-dashboard-summary__date small {
+        margin-top: 2px;
+        font-size: 7px;
+    }
+
+    .calendar-dashboard-summary__stats {
+        gap: 5px;
+        margin-top: 7px;
+    }
+
+    .calendar-dashboard-summary__stats > div {
+        padding: 7px 4px;
+        border-radius: 9px;
+    }
+
+    .calendar-dashboard-summary__stats strong {
+        font-size: 11px;
+    }
+
+    .calendar-dashboard-summary__stats span {
+        margin-top: 2px;
+        font-size: 6px;
+    }
+
+    .calendar-dashboard-button {
+        min-height: 29px;
+        margin-top: 6px;
+        padding: 0 9px;
+        border-radius: 9px;
+        font-size: 7px;
+    }
+
+    /* Spotify */
+
+    .spotify-card {
+        padding: 12px;
+    }
+
+    .spotify-player {
+        margin-top: 8px;
+    }
+
+    .spotify-player__artwork-wrap {
+        width: min(100%, 125px);
+        border-radius: 13px;
+    }
+
+    .spotify-player__content {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .spotify-player__track strong {
+        font-size: 12px;
+    }
+
+    .spotify-player__track > span {
+        margin-top: 3px;
+        font-size: 8px;
+    }
+
+    .spotify-progress {
+        margin-top: 8px;
+    }
+
+    .spotify-progress__bar {
+        height: 3px;
+    }
+
+    .spotify-progress__times {
+        margin-top: 3px;
+        font-size: 6px;
+    }
+
+    .spotify-controls {
+        grid-template-columns:
+            31px
+            38px
+            31px;
+
+        gap: 8px;
+        margin-top: 7px;
+    }
+
+    .spotify-control-button {
+        width: 31px;
+        height: 31px;
+        font-size: 11px;
+    }
+
+    .spotify-control-button--primary {
+        width: 38px;
+        height: 38px;
+        font-size: 14px;
+    }
+
+    .spotify-volume {
+        gap: 6px;
+        margin-top: 2px;
+        font-size: 8px;
+    }
+
+    .spotify-message {
+        margin-top: 4px;
+        font-size: 6px;
+    }
+}

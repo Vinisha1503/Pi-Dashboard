@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>GitHub | PiHub</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/pihub-settings.js" defer></script>
+    <script src="js/github-page.js" defer></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="PiHub home">
+            <span class="brand__logo">Pi</span>
+        </a>
+
+        <nav class="navigation">
+            <a class="navigation__link" href="index.html">
+                <span class="navigation__icon">
+                    <i class="fa-solid fa-table-columns"></i>
+                </span>
+                <span>Dashboard</span>
+            </a>
+
+            <a class="navigation__link" href="calendar.html">
+                <span class="navigation__icon">
+                    <i class="fa-regular fa-calendar"></i>
+                </span>
+                <span>Calendar</span>
+            </a>
+
+            <a
+                class="navigation__link navigation__link--active"
+                href="github.html"
+            >
+                <span class="navigation__icon">
+                    <i class="fa-brands fa-github"></i>
+                </span>
+                <span>GitHub</span>
+            </a>
+
+            <a class="navigation__link" href="raspberry-pi.html">
+                <span class="navigation__icon">
+                    <i class="fa-brands fa-raspberry-pi"></i>
+                </span>
+                <span>Raspberry Pi</span>
+            </a>
+
+            <a class="navigation__link" href="settings.html">
+                <span class="navigation__icon">
+                    <i class="fa-solid fa-gear"></i>
+                </span>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <button
+            class="profile-button"
+            type="button"
+            aria-label="Open profile"
+        >
+            V
+        </button>
+    </header>
+
+    <main class="page github-page">
+        <section class="github-page__header">
+            <div>
+                <p class="eyebrow">Developer profile</p>
+                <h1>GitHub</h1>
+
+                <p class="muted">
+                    Repositories, contributions, recent activity and profile
+                    statistics.
+                </p>
+            </div>
+
+            <a
+                class="github-page__profile-link"
+                href="https://github.com/Vinisha1503"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <i class="fa-brands fa-github"></i>
+                View profile
+            </a>
+        </section>
+
+        <section class="github-page__grid">
+            <article class="card github-profile-card">
+                <div class="github-profile-card__top">
+                    <img
+                        id="github-avatar"
+                        class="github-profile-card__avatar"
+                        src=""
+                        alt="GitHub profile avatar"
+                    >
+
+                    <div>
+                        <h2 id="github-name">Loading...</h2>
+
+                        <p id="github-username" class="muted">
+                            @Vinisha1503
+                        </p>
+                    </div>
+                </div>
+
+                <p
+                    id="github-bio"
+                    class="github-profile-card__bio"
+                >
+                    Loading profile...
+                </p>
+
+                <div class="github-profile-card__stats">
+                    <div>
+                        <strong id="github-page-repositories">--</strong>
+                        <span>Repositories</span>
+                    </div>
+
+                    <div>
+                        <strong id="github-page-followers">--</strong>
+                        <span>Followers</span>
+                    </div>
+
+                    <div>
+                        <strong id="github-page-following">--</strong>
+                        <span>Following</span>
+                    </div>
+                </div>
+
+                <section
+                    class="github-contribution-section"
+                    aria-labelledby="github-contribution-heading"
+                >
+                    <div class="github-contribution-section__header">
+                        <div>
+                            <p class="eyebrow">This year</p>
+
+                            <h3 id="github-contribution-heading">
+                                Contribution statistics
+                            </h3>
+                        </div>
+
+                        <i
+                            class="fa-solid fa-chart-line"
+                            aria-hidden="true"
+                        ></i>
+                    </div>
+
+                    <div class="github-contribution-stats">
+                        <div class="github-contribution-stat">
+                            <strong id="github-total-contributions">--</strong>
+                            <span>Contributions</span>
+                        </div>
+
+                        <div class="github-contribution-stat">
+                            <strong id="github-total-commits">--</strong>
+                            <span>Commits</span>
+                        </div>
+
+                        <div class="github-contribution-stat">
+                            <strong id="github-total-pull-requests">--</strong>
+                            <span>Pull requests</span>
+                        </div>
+
+                        <div class="github-contribution-stat">
+                            <strong id="github-total-issues">--</strong>
+                            <span>Issues</span>
+                        </div>
+                    </div>
+
+                    <p
+                        id="github-contribution-message"
+                        class="github-contribution-message muted"
+                    >
+                        Contribution data will load when GitHub authentication
+                        is connected.
+                    </p>
+                </section>
+            </article>
+
+            <article class="card github-activity-card">
+                <header class="card-header">
+                    <div class="card-header__title">
+                        <span class="card-header__icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </span>
+
+                        <h2>Recent Activity</h2>
+                    </div>
+
+                    <button
+                        id="github-page-refresh"
+                        class="icon-button"
+                        type="button"
+                        aria-label="Refresh GitHub data"
+                    >
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </header>
+
+                <ul
+                    id="github-page-activity"
+                    class="github-page-activity-list"
+                >
+                    <li class="muted">Loading activity...</li>
+                </ul>
+            </article>
+
+            <article class="card github-repositories-card">
+                <header class="card-header">
+                    <div class="card-header__title">
+                        <span class="card-header__icon">
+                            <i class="fa-solid fa-code-branch"></i>
+                        </span>
+
+                        <h2>Repositories</h2>
+                    </div>
+                </header>
+
+                <div
+                    id="github-repository-list"
+                    class="github-repository-list"
+                >
+                    <p class="muted">Loading repositories...</p>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

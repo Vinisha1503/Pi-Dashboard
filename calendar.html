@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Calendar | PiHub</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/pihub-settings.js" defer></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="PiHub home">
+            <span class="brand__logo">Pi</span>
+        </a>
+
+        <nav class="navigation">
+            <a class="navigation__link" href="index.html">
+                <span class="navigation__icon">
+                    <i class="fa-solid fa-table-columns"></i>
+                </span>
+                <span>Dashboard</span>
+            </a>
+
+            <a
+                class="navigation__link navigation__link--active"
+                href="calendar.html"
+            >
+                <span class="navigation__icon">
+                    <i class="fa-regular fa-calendar"></i>
+                </span>
+                <span>Calendar</span>
+            </a>
+
+            <a class="navigation__link" href="github.html">
+                <span class="navigation__icon">
+                    <i class="fa-brands fa-github"></i>
+                </span>
+                <span>GitHub</span>
+            </a>
+
+            <a class="navigation__link" href="raspberry-pi.html">
+                <span class="navigation__icon">
+                    <i class="fa-brands fa-raspberry-pi"></i>
+                </span>
+                <span>Raspberry Pi</span>
+            </a>
+
+            <a class="navigation__link" href="settings.html">
+                <span class="navigation__icon">
+                    <i class="fa-solid fa-gear"></i>
+                </span>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <button class="profile-button" type="button">
+            V
+        </button>
+    </header>
+
+    <main class="calendar-page">
+        <section class="calendar-app">
+            <header class="calendar-toolbar">
+                <div class="calendar-toolbar__navigation">
+                    <button
+                        class="calendar-icon-button"
+                        id="calendar-previous"
+                        type="button"
+                        aria-label="Previous period"
+                    >
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+    
+                    <button
+                        class="calendar-today-button"
+                        id="calendar-today"
+                        type="button"
+                    >
+                        Today
+                    </button>
+    
+                    <button
+                        class="calendar-icon-button"
+                        id="calendar-next"
+                        type="button"
+                        aria-label="Next period"
+                    >
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+    
+                <h1
+                    class="calendar-toolbar__title"
+                    id="calendar-title"
+                >
+                    Calendar
+                </h1>
+    
+                <div
+                    class="calendar-view-switcher"
+                    aria-label="Calendar view"
+                >
+                    <button
+                        class="calendar-view-button calendar-view-button--active"
+                        data-calendar-view="month"
+                        type="button"
+                    >
+                        Month
+                    </button>
+    
+                    <button
+                        class="calendar-view-button"
+                        data-calendar-view="week"
+                        type="button"
+                    >
+                        Week
+                    </button>
+    
+                    <button
+                        class="calendar-view-button"
+                        data-calendar-view="day"
+                        type="button"
+                    >
+                        Day
+                    </button>
+    
+                    <button
+                        class="calendar-view-button"
+                        data-calendar-view="agenda"
+                        type="button"
+                    >
+                        Agenda
+                    </button>
+                </div>
+            </header>
+    
+            <div
+                class="calendar-status"
+                id="calendar-status"
+                aria-live="polite"
+            ></div>
+    
+            <div
+                class="calendar-content"
+                id="calendar-content"
+            ></div>
+        </section>
+    </main>
+    
+    <script src="js/calendar-page.js" defer></script>
+</body>
+</html>

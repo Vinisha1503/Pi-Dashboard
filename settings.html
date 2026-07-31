@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Settings | PiHub</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="PiHub home">
+            <span class="brand__logo">Pi</span>
+        </a>
+
+        <nav class="navigation">
+            <a class="navigation__link" href="index.html">
+                <span class="navigation__icon">
+                    <i class="fa-solid fa-table-columns"></i>
+                </span>
+
+                <span>Dashboard</span>
+            </a>
+
+            <a class="navigation__link" href="calendar.html">
+                <span class="navigation__icon">
+                    <i class="fa-regular fa-calendar"></i>
+                </span>
+
+                <span>Calendar</span>
+            </a>
+
+            <a class="navigation__link" href="github.html">
+                <span class="navigation__icon">
+                    <i class="fa-brands fa-github"></i>
+                </span>
+
+                <span>GitHub</span>
+            </a>
+
+            <a class="navigation__link" href="raspberry-pi.html">
+                <span class="navigation__icon">
+                    <i class="fa-brands fa-raspberry-pi"></i>
+                </span>
+
+                <span>Raspberry Pi</span>
+            </a>
+
+            <a
+                class="navigation__link navigation__link--active"
+                href="settings.html"
+            >
+                <span class="navigation__icon">
+                    <i class="fa-solid fa-gear"></i>
+                </span>
+
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <button
+            class="profile-button"
+            id="settings-profile-button"
+            type="button"
+            aria-label="Open profile"
+        >
+            V
+        </button>
+    </header>
+
+    <main class="page settings-page">
+        <section class="settings-page__header">
+            <div>
+                <p class="eyebrow">Preferences</p>
+
+                <h1>Settings</h1>
+
+                <p class="muted">
+                    Personalise your PiHub dashboard.
+                </p>
+            </div>
+
+            <span
+                class="settings-save-status"
+                id="settings-save-status"
+                aria-live="polite"
+            >
+                Saved automatically
+            </span>
+        </section>
+
+        <section class="settings-page__grid">
+            <article class="card settings-card settings-profile-card">
+                <header class="card-header">
+                    <div class="card-header__title">
+                        <span class="card-header__icon">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+            
+                        <h2>Profile</h2>
+                    </div>
+                </header>
+            
+                <div class="settings-group">
+                    <label class="settings-field" for="settings-name">
+                        <span class="settings-field__label">
+                            Display name
+                        </span>
+            
+                        <span class="settings-field__description">
+                            Used in the dashboard greeting and profile button.
+                        </span>
+            
+                        <input
+                            id="settings-name"
+                            class="settings-input"
+                            type="text"
+                            value="Vini"
+                            maxlength="24"
+                            autocomplete="name"
+                        >
+                    </label>
+            
+                    <div class="settings-field settings-location-field">
+                        <label for="settings-location">
+                            <span class="settings-field__label">
+                                Weather location
+                            </span>
+            
+                            <span class="settings-field__description">
+                                Type a town or city.
+                            </span>
+                        </label>
+            
+                        <input
+                            id="settings-location"
+                            class="settings-input"
+                            type="text"
+                            value="Norwich, England, United Kingdom"
+                            maxlength="80"
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+            
+                        <div class="settings-location-selected">
+                            <i class="fa-solid fa-circle-check"></i>
+            
+                            <span>
+                                Current location:
+                                <strong id="settings-location-selected-name">
+                                    Norwich, England, United Kingdom
+                                </strong>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card settings-card">
+                <header class="card-header">
+                    <div class="card-header__title">
+                        <span class="card-header__icon">
+                            <i class="fa-solid fa-palette"></i>
+                        </span>
+
+                        <h2>Appearance</h2>
+                    </div>
+                </header>
+
+                <div class="settings-group">
+                    <fieldset class="settings-fieldset">
+                        <legend>Accent colour</legend>
+
+                        <p class="settings-field__description">
+                            Choose the highlight colour used throughout PiHub.
+                        </p>
+
+                        <div class="settings-colour-options">
+                            <label class="settings-colour-option">
+                                <input
+                                    type="radio"
+                                    name="accent-colour"
+                                    value="#ff9100"
+                                    checked
+                                >
+
+                                <span
+                                    class="settings-colour-swatch"
+                                    style="--swatch-colour: #ff9100"
+                                ></span>
+
+                                <span>Orange</span>
+                            </label>
+
+                            <label class="settings-colour-option">
+                                <input
+                                    type="radio"
+                                    name="accent-colour"
+                                    value="#4f91ff"
+                                >
+
+                                <span
+                                    class="settings-colour-swatch"
+                                    style="--swatch-colour: #4f91ff"
+                                ></span>
+
+                                <span>Blue</span>
+                            </label>
+
+                            <label class="settings-colour-option">
+                                <input
+                                    type="radio"
+                                    name="accent-colour"
+                                    value="#37d684"
+                                >
+
+                                <span
+                                    class="settings-colour-swatch"
+                                    style="--swatch-colour: #37d684"
+                                ></span>
+
+                                <span>Green</span>
+                            </label>
+
+                            <label class="settings-colour-option">
+                                <input
+                                    type="radio"
+                                    name="accent-colour"
+                                    value="#b978ff"
+                                >
+
+                                <span
+                                    class="settings-colour-swatch"
+                                    style="--swatch-colour: #b978ff"
+                                ></span>
+
+                                <span>Purple</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <label class="settings-toggle">
+                        <span>
+                            <strong>Interface animations</strong>
+
+                            <small>
+                                Enable transitions and loading animations.
+                            </small>
+                        </span>
+
+                        <input
+                            id="settings-animations"
+                            type="checkbox"
+                            checked
+                        >
+
+                        <span class="settings-toggle__control"></span>
+                    </label>
+                </div>
+            </article>
+
+            <article class="card settings-card">
+                <header class="card-header">
+                    <div class="card-header__title">
+                        <span class="card-header__icon">
+                            <i class="fa-regular fa-clock"></i>
+                        </span>
+
+                        <h2>Time and updates</h2>
+                    </div>
+                </header>
+
+                <div class="settings-group">
+                    <label class="settings-toggle">
+                        <span>
+                            <strong>24-hour clock</strong>
+
+                            <small>
+                                Display time as 17:30 instead of 5:30 PM.
+                            </small>
+                        </span>
+
+                        <input
+                            id="settings-24-hour"
+                            type="checkbox"
+                            checked
+                        >
+
+                        <span class="settings-toggle__control"></span>
+                    </label>
+
+                    <label
+                        class="settings-field"
+                        for="settings-refresh-interval"
+                    >
+                        <span class="settings-field__label">
+                            Data refresh interval
+                        </span>
+
+                        <span class="settings-field__description">
+                            Controls how often dashboard widgets update.
+                        </span>
+
+                        <select
+                            id="settings-refresh-interval"
+                            class="settings-select"
+                        >
+                            <option value="3000">Every 3 seconds</option>
+                            <option value="10000">Every 10 seconds</option>
+                            <option value="30000" selected>
+                                Every 30 seconds
+                            </option>
+                            <option value="60000">Every minute</option>
+                            <option value="300000">Every 5 minutes</option>
+                        </select>
+                    </label>
+                </div>
+            </article>
+
+            <article class="card settings-card settings-about-card">
+                <header class="card-header">
+                    <div class="card-header__title">
+                        <span class="card-header__icon">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </span>
+
+                        <h2>About PiHub</h2>
+                    </div>
+                </header>
+
+                <div class="settings-about">
+                    <div class="settings-about__logo">
+                        Pi
+                    </div>
+
+                    <div>
+                        <h3>PiHub Dashboard</h3>
+                        <p>Version 1.0.0</p>
+                    </div>
+                </div>
+
+                <dl class="settings-about__details">
+                    <div>
+                        <dt>Platform</dt>
+                        <dd>Raspberry Pi</dd>
+                    </div>
+
+                    <div>
+                        <dt>Display</dt>
+                        <dd>1280 × 800</dd>
+                    </div>
+
+                    <div>
+                        <dt>Storage</dt>
+                        <dd>Local browser settings</dd>
+                    </div>
+                </dl>
+
+                <button
+                    class="settings-reset-button"
+                    id="settings-reset-button"
+                    type="button"
+                >
+                    <i class="fa-solid fa-arrow-rotate-left"></i>
+                    Reset settings
+                </button>
+            </article>
+        </section>
+    </main>
+
+<script>
+"use strict";
+
+(function () {
+    var STORAGE_KEY = "pihub-settings";
+    var DEFAULTS = {
+        name: "Vini",
+        location: "Norwich, England, United Kingdom",
+        accentColour: "#ff9100",
+        use24HourClock: true,
+        animations: true,
+        refreshInterval: 30000
+    };
+
+    function copy(source) {
+        var target = {};
+        var key;
+        for (key in source) {
+            if (Object.prototype.hasOwnProperty.call(source, key)) {
+                target[key] = source[key];
+            }
+        }
+        return target;
+    }
+
+    function loadSettings() {
+        var saved;
+        var parsed;
+        var settings = copy(DEFAULTS);
+        var key;
+
+        try {
+            saved = window.localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                parsed = JSON.parse(saved);
+                for (key in parsed) {
+                    if (Object.prototype.hasOwnProperty.call(parsed, key)) {
+                        settings[key] = parsed[key];
+                    }
+                }
+            }
+        } catch (error) {
+            console.error("Could not load settings", error);
+        }
+
+        return settings;
+    }
+
+    function storeSettings(settings) {
+        try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+            return true;
+        } catch (error) {
+            console.error("Could not save settings", error);
+            return false;
+        }
+    }
+
+    function initialise() {
+        var nameInput = document.getElementById("settings-name");
+        var locationInput = document.getElementById("settings-location");
+        var locationSelected = document.getElementById("settings-location-selected-name");
+        var animationsInput = document.getElementById("settings-animations");
+        var clockInput = document.getElementById("settings-24-hour");
+        var refreshInput = document.getElementById("settings-refresh-interval");
+        var resetButton = document.getElementById("settings-reset-button");
+        var saveStatus = document.getElementById("settings-save-status");
+        var profileButton = document.getElementById("settings-profile-button");
+        var accentInputs = document.getElementsByName("accent-colour");
+        var settings = loadSettings();
+        var statusTimer = null;
+        var index;
+
+        function getAccent() {
+            var i;
+            for (i = 0; i < accentInputs.length; i += 1) {
+                if (accentInputs[i].checked) {
+                    return accentInputs[i].value;
+                }
+            }
+            return DEFAULTS.accentColour;
+        }
+
+        function apply() {
+            document.documentElement.style.setProperty("--colour-accent", settings.accentColour);
+            document.documentElement.style.setProperty("--colour-orange", settings.accentColour);
+
+            if (settings.animations) {
+                document.body.classList.remove("animations-disabled");
+            } else {
+                document.body.classList.add("animations-disabled");
+            }
+
+            if (profileButton) {
+                profileButton.textContent = settings.name.charAt(0).toUpperCase() || "V";
+            }
+
+            if (locationSelected) {
+                locationSelected.textContent = settings.location;
+            }
+        }
+
+        function showStatus(message, success) {
+            if (!saveStatus) {
+                return;
+            }
+
+            saveStatus.textContent = message;
+            if (success) {
+                saveStatus.classList.add("settings-save-status--active");
+            } else {
+                saveStatus.classList.remove("settings-save-status--active");
+            }
+
+            window.clearTimeout(statusTimer);
+            statusTimer = window.setTimeout(function () {
+                saveStatus.textContent = "Saved automatically";
+                saveStatus.classList.remove("settings-save-status--active");
+            }, 1500);
+        }
+
+        function fillForm() {
+            if (nameInput) {
+                nameInput.value = settings.name;
+            }
+            if (locationInput) {
+                locationInput.value = settings.location;
+            }
+            if (animationsInput) {
+                animationsInput.checked = settings.animations;
+            }
+            if (clockInput) {
+                clockInput.checked = settings.use24HourClock;
+            }
+            if (refreshInput) {
+                refreshInput.value = String(settings.refreshInterval);
+            }
+
+            for (index = 0; index < accentInputs.length; index += 1) {
+                accentInputs[index].checked = accentInputs[index].value === settings.accentColour;
+            }
+
+            apply();
+        }
+
+        function saveForm() {
+            settings.name = nameInput && nameInput.value.trim() ? nameInput.value.trim() : DEFAULTS.name;
+            settings.location = locationInput && locationInput.value.trim() ? locationInput.value.trim() : DEFAULTS.location;
+            settings.accentColour = getAccent();
+            settings.animations = animationsInput ? animationsInput.checked : true;
+            settings.use24HourClock = clockInput ? clockInput.checked : true;
+            settings.refreshInterval = refreshInput ? Number(refreshInput.value) : DEFAULTS.refreshInterval;
+
+            apply();
+            showStatus(storeSettings(settings) ? "Settings saved" : "Save failed", true);
+        }
+
+        function bind(element, eventName) {
+            if (element) {
+                element.addEventListener(eventName, saveForm);
+            }
+        }
+
+        bind(nameInput, "input");
+        bind(locationInput, "input");
+        bind(animationsInput, "change");
+        bind(clockInput, "change");
+        bind(refreshInput, "change");
+
+        for (index = 0; index < accentInputs.length; index += 1) {
+            bind(accentInputs[index], "change");
+        }
+
+        if (resetButton) {
+            resetButton.addEventListener("click", function () {
+                if (!window.confirm("Reset all PiHub settings?")) {
+                    return;
+                }
+
+                settings = copy(DEFAULTS);
+                storeSettings(settings);
+                fillForm();
+                showStatus("Settings reset", true);
+            });
+        }
+
+        window.getPiHubSettings = loadSettings;
+        window.PiHubSettings = settings;
+
+        fillForm();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initialise);
+    } else {
+        initialise();
+    }
+})();
+</script>
+
+</body>
+</html>

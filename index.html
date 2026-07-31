@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="PiHub personal dashboard"
+    >
+
+    <title>PiHub Dashboard</title>
+
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/pihub-settings.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/calendar-tasks.js" defer></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="PiHub home">
+            <span class="brand__logo">Pi</span>
+        </a>
+
+        <nav class="navigation">
+            <a
+                class="navigation__link navigation__link--active"
+                href="index.html"
+            >
+                <span class="navigation__icon">
+                    <i class="fa-solid fa-table-columns"></i>
+                </span>
+                <span>Dashboard</span>
+            </a>
+        
+            <a
+                class="navigation__link"
+                href="calendar.html"
+            >
+                <span class="navigation__icon">
+                    <i class="fa-regular fa-calendar"></i>
+                </span>
+                <span>Calendar</span>
+            </a>
+        
+            <a
+                class="navigation__link"
+                href="github.html"
+            >
+                <span class="navigation__icon">
+                    <i class="fa-brands fa-github"></i>
+                </span>
+                <span>GitHub</span>
+            </a>
+        
+            <a
+                class="navigation__link"
+                href="raspberry-pi.html"
+            >
+                <span class="navigation__icon">
+                    <i class="fa-brands fa-raspberry-pi"></i>
+                </span>
+                <span>Raspberry Pi</span>
+            </a>
+        
+            <a
+                class="navigation__link"
+                href="settings.html"
+            >
+                <span class="navigation__icon">
+                    <i class="fa-solid fa-gear"></i>
+                </span>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <section class="dashboard-grid">
+            <article class="card hero-card">
+                <div class="hero-card__main">
+                    <p class="status-label">
+                        <span class="status-dot"></span>
+                        All systems online
+                    </p>
+
+                    <h1>
+                        Good evening,
+                        <span data-pihub-name>Vini</span>
+                    </h1>
+
+                    <p class="hero-card__date" id="current-date">
+                        Sunday, 26 July 2026
+                    </p>
+
+                    <div class="clock" aria-label="Current time">
+                        <span id="clock-hours">17</span>
+                        <span>:</span>
+                        <span id="clock-minutes">05</span>
+                        <span class="clock__seconds" id="clock-seconds">19</span>
+                    </div>
+                </div>
+
+                <aside class="hero-card__sidebar">
+                    <div class="status-pill">
+                        <span>◉</span>
+                        <span id="dashboard-pi-ip">Connecting...</span>
+                    </div>
+                    
+                    <div class="status-pill">
+                        <span>▣</span>
+                        <span id="dashboard-pi-model">Raspberry Pi</span>
+                    </div>
+
+                    <div class="quick-stats">
+                        <div class="quick-stat">
+                            <strong
+                                id="dashboard-quick-cpu"
+                                class="quick-stat__value quick-stat__value--red"
+                            >
+                                --%
+                            </strong>
+                            <span>CPU</span>
+                        </div>
+                    
+                        <div class="quick-stat">
+                            <strong
+                                id="dashboard-quick-ram"
+                                class="quick-stat__value quick-stat__value--blue"
+                            >
+                                --%
+                            </strong>
+                            <span>RAM</span>
+                        </div>
+                    
+                        <div class="quick-stat">
+                            <strong
+                                id="dashboard-quick-temperature"
+                                class="quick-stat__value quick-stat__value--orange"
+                            >
+                                --°C
+                            </strong>
+                            <span>Temp</span>
+                        </div>
+                    
+                        <div class="quick-stat">
+                            <strong
+                                id="dashboard-quick-uptime"
+                                class="quick-stat__value quick-stat__value--green"
+                            >
+                                --
+                            </strong>
+                            <span>Uptime</span>
+                        </div>
+                    </div>
+                </aside>
+            </article>
+
+            <article class="card weather-card">
+                <div class="weather-card__top">
+                    <div>
+                        <p class="eyebrow" id="weather-location">
+                            Norwich, UK
+                        </p>
+            
+                        <p class="weather-card__temperature">
+                            <span id="weather-temperature">--</span>°
+                        </p>
+            
+                        <p
+                            class="weather-card__condition"
+                            id="weather-condition"
+                        >
+                            Loading weather...
+                        </p>
+                    </div>
+            
+                    <div
+                        class="weather-card__icon"
+                        id="weather-icon"
+                        aria-hidden="true"
+                    >
+                        <i class="fa-solid fa-cloud"></i>
+                    </div>
+                </div>
+            
+                <div class="weather-card__details">
+                    <span>
+                        <i class="fa-solid fa-wind"></i>
+                        <span id="weather-wind">--</span> km/h
+                    </span>
+            
+                    <span>
+                        <i class="fa-solid fa-droplet"></i>
+                        <span id="weather-humidity">--</span>%
+                    </span>
+            
+                    <span>
+                        <i class="fa-solid fa-temperature-half"></i>
+                        Feels
+                        <span id="weather-feels-like">--</span>°
+                    </span>
+                </div>
+            
+                <div class="forecast" id="weather-forecast">
+                    <div class="forecast-day">
+                        <span>Loading</span>
+                        <strong>
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                        </strong>
+                        <b>--°</b>
+                        <small>--°</small>
+                    </div>
+                </div>
+            
+                <a
+                    class="weather-attribution"
+                    href="https://open-meteo.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Weather data by Open-Meteo
+                </a>
+            </article>
+
+            <article class="card system-card">
+                <header class="card-header">
+                    <div class="card-header__title">
+                        <span class="card-header__icon">▣</span>
+                        <h2>System Status</h2>
+                    </div>
+            
+                    <span id="dashboard-system-health" class="health-status">
+                        <span class="status-dot"></span>
+                        Connecting
+                    </span>
+                </header>
+            
+                <section class="metric">
+                    <div class="metric__header">
+                        <span>CPU Usage</span>
+            
+                        <strong
+                            id="dashboard-system-cpu"
+                            class="text-orange"
+                        >
+                            --%
+                        </strong>
+                    </div>
+            
+                    <div
+                        id="dashboard-cpu-chart"
+                        class="chart-placeholder chart-placeholder--orange"
+                    ></div>
+            
+                    <div class="progress">
+                        <div
+                            id="dashboard-cpu-progress"
+                            class="progress__value progress__value--orange"
+                            style="width: 0%"
+                        ></div>
+                    </div>
+                </section>
+            
+                <section class="metric">
+                    <div class="metric__header">
+                        <span>RAM Usage</span>
+            
+                        <strong
+                            id="dashboard-system-ram"
+                            class="text-blue"
+                        >
+                            --%
+                        </strong>
+                    </div>
+            
+                    <div
+                        id="dashboard-ram-chart"
+                        class="chart-placeholder chart-placeholder--blue"
+                    ></div>
+            
+                    <div class="progress">
+                        <div
+                            id="dashboard-ram-progress"
+                            class="progress__value progress__value--blue"
+                            style="width: 0%"
+                        ></div>
+                    </div>
+                </section>
+            
+                <div class="status-summary">
+                    <div class="summary-tile summary-tile--temperature">
+                        <span class="summary-tile__icon">
+                            <i class="fa-solid fa-temperature-half"></i>
+                        </span>
+                
+                        <strong id="dashboard-system-temperature">
+                            --°C
+                        </strong>
+                
+                        <small>Temperature</small>
+                    </div>
+                
+                    <div class="summary-tile summary-tile--uptime">
+                        <span class="summary-tile__icon">
+                            <i class="fa-regular fa-clock"></i>
+                        </span>
+                
+                        <strong id="dashboard-system-uptime">
+                            --
+                        </strong>
+                
+                        <small>Uptime</small>
+                    </div>
+                
+                    <div class="summary-tile summary-tile--disk">
+                        <span class="summary-tile__icon">
+                            <i class="fa-solid fa-hard-drive"></i>
+                        </span>
+                
+                        <strong id="dashboard-system-disk">
+                            --%
+                        </strong>
+                
+                        <small>Disk usage</small>
+                
+                        <span
+                            id="dashboard-system-disk-details"
+                            class="summary-tile__details"
+                        >
+                            -- / --
+                        </span>
+                    </div>
+                
+                    <div class="summary-tile summary-tile--network">
+                        <span class="summary-tile__network-line">
+                            <i class="fa-solid fa-arrow-down"></i>
+                
+                            <strong id="dashboard-network-download">
+                                --
+                            </strong>
+                        </span>
+                
+                        <small>Network in</small>
+                
+                        <span class="summary-tile__network-line summary-tile__network-line--second">
+                            <i class="fa-solid fa-arrow-up"></i>
+                
+                            <strong id="dashboard-network-upload">
+                                --
+                            </strong>
+                        </span>
+                
+                        <small>Network out</small>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card github-card">
+                <header class="card-header">
+                    <div class="card-header__title">
+                        <span class="card-header__icon">
+                            <i class="fa-brands fa-github"></i>
+                        </span>
+            
+                        <h2>GitHub</h2>
+                    </div>
+            
+                    <a
+                        class="muted github-profile-link"
+                        id="github-profile-link"
+                        href="https://github.com/Vinisha1503"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        @Vinisha1503
+                    </a>
+                </header>
+            
+                <div class="github-stats">
+                    <div class="github-stat">
+                        <strong class="text-green" id="github-repositories">
+                            --
+                        </strong>
+                        <span>Repositories</span>
+                    </div>
+                
+                    <div class="github-stat">
+                        <strong class="text-purple" id="github-pushes">
+                            --
+                        </strong>
+                        <span>Pushes</span>
+                    </div>
+                
+                    <div class="github-stat">
+                        <strong class="text-orange" id="github-followers">
+                            --
+                        </strong>
+                        <span>Followers</span>
+                    </div>
+                </div>
+            
+                <p class="section-label">
+                    Recent activity
+                </p>
+            
+                <ul class="activity-list" id="github-activity">
+                    <li>
+                        <span class="activity-dot"></span>
+            
+                        <div>
+                            <p>Loading GitHub activity...</p>
+                            <small>Please wait</small>
+                        </div>
+                    </li>
+                </ul>
+                <section class="github-dashboard-summary">
+                    <div class="github-dashboard-summary__header">
+                        <div>
+                            <p class="section-label">This year</p>
+                            <strong id="github-year">2026</strong>
+                        </div>
+                
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                
+                    <div class="github-dashboard-contributions">
+                        <div>
+                            <strong id="github-contributions">--</strong>
+                            <span>Contributions</span>
+                        </div>
+                
+                        <div>
+                            <strong id="github-commits">--</strong>
+                            <span>Commits</span>
+                        </div>
+                
+                        <div>
+                            <strong id="github-pull-requests">--</strong>
+                            <span>Pull requests</span>
+                        </div>
+                
+                        <div>
+                            <strong id="github-issues">--</strong>
+                            <span>Issues</span>
+                        </div>
+                    </div>
+                </section>
+            </article>
+
+            <article class="card calendar-card">
+                <header class="card-header">
+                    <div class="card-header__title">
+                        <span class="card-header__icon">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+            
+                        <h2>Today's Schedule</h2>
+                    </div>
+            
+                    <button
+                        id="refresh-calendar-tasks"
+                        class="icon-button"
+                        type="button"
+                    >
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </header>
+            
+                <div id="calendar-task-list" class="event-list">
+                    <p class="muted">Loading today's events...</p>
+                </div>
+                <section class="calendar-dashboard-summary">
+                    <div class="calendar-dashboard-summary__date">
+                        <span id="calendar-summary-day">27</span>
+                
+                        <div>
+                            <strong id="calendar-summary-weekday">Monday</strong>
+                            <small id="calendar-summary-month">July 2026</small>
+                        </div>
+                    </div>
+                
+                    <div class="calendar-dashboard-summary__stats">
+                        <div>
+                            <strong id="calendar-summary-count">--</strong>
+                            <span>Events today</span>
+                        </div>
+                
+                        <div>
+                            <strong id="calendar-summary-next">--</strong>
+                            <span>Next event</span>
+                        </div>
+                    </div>
+                
+                    <a class="calendar-dashboard-button" href="calendar.html">
+                        <span>Open full calendar</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </section>
+            </article>
+
+
+            <article class="card spotify-card" id="spotify-card">
+                <header class="card-header">
+                    <div class="card-header__title">
+                        <span class="card-header__icon spotify-card__icon">
+                            <i class="fa-brands fa-spotify"></i>
+                        </span>
+                        <h2>Spotify</h2>
+                    </div>
+
+                    <span class="spotify-status" id="spotify-status">
+                        Checking...
+                    </span>
+                </header>
+
+                <div class="spotify-player" id="spotify-player">
+                    <div class="spotify-player__artwork-wrap">
+                        <img
+                            class="spotify-player__artwork"
+                            id="spotify-artwork"
+                            alt=""
+                            hidden
+                        >
+                        <div
+                            class="spotify-player__artwork-placeholder"
+                            id="spotify-artwork-placeholder"
+                            aria-hidden="true"
+                        >
+                            <i class="fa-solid fa-music"></i>
+                        </div>
+                    </div>
+
+                    <div class="spotify-player__content">
+                        <div class="spotify-player__track">
+                            <a
+                                id="spotify-track-link"
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                tabindex="-1"
+                            >
+                                <strong id="spotify-track-name">
+                                    Connect Spotify
+                                </strong>
+                            </a>
+
+                            <span id="spotify-artist">
+                                Play music on a Spotify device
+                            </span>
+                        </div>
+
+                        <div class="spotify-progress">
+                            <div class="spotify-progress__bar">
+                                <div
+                                    class="spotify-progress__value"
+                                    id="spotify-progress-value"
+                                ></div>
+                            </div>
+
+                            <div class="spotify-progress__times">
+                                <span id="spotify-progress-time">0:00</span>
+                                <span id="spotify-duration-time">0:00</span>
+                            </div>
+                        </div>
+
+                        <div class="spotify-controls">
+                            <button
+                                class="spotify-control-button"
+                                id="spotify-previous"
+                                type="button"
+                                aria-label="Previous track"
+                                disabled
+                            >
+                                <i class="fa-solid fa-backward-step"></i>
+                            </button>
+
+                            <button
+                                class="spotify-control-button spotify-control-button--primary"
+                                id="spotify-play-pause"
+                                type="button"
+                                aria-label="Play"
+                                disabled
+                            >
+                                <i class="fa-solid fa-play"></i>
+                            </button>
+
+                            <button
+                                class="spotify-control-button"
+                                id="spotify-next"
+                                type="button"
+                                aria-label="Next track"
+                                disabled
+                            >
+                                <i class="fa-solid fa-forward-step"></i>
+                            </button>
+
+                            <label class="spotify-volume" for="spotify-volume">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <input
+                                    id="spotify-volume"
+                                    type="range"
+                                    min="0"
+                                    max="100"
+                                    value="50"
+                                    aria-label="Spotify volume"
+                                    disabled
+                                >
+                            </label>
+                        </div>
+
+                        <button
+                            class="spotify-connect-button"
+                            id="spotify-connect"
+                            type="button"
+                        >
+                            <i class="fa-brands fa-spotify"></i>
+                            Connect Spotify
+                        </button>
+
+                        <p class="spotify-message" id="spotify-message"></p>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>
