@@ -1,7 +1,6 @@
 # PiHub Dashboard
 
-<img width="1440" height="778" alt="image" src="https://github.com/user-attachments/assets/82920c80-abe4-4e5f-b116-0562c667c2da" />
-
+<img width="1158" height="622" alt="image" src="https://github.com/user-attachments/assets/a52d4db4-2928-4638-adef-1b0312b8aa38" />
 
 A personal productivity dashboard developed using HTML, CSS, JavaScript and Node.js. The application integrates GitHub, Google Calendar, Spotify and Raspberry Pi system monitoring into a single responsive interface, providing real-time information and quick access to personal services.
 
